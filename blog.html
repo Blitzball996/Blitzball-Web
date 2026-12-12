@@ -6,8 +6,6 @@
 <title>Blog — Blitzball Labs</title>
 <meta name="description" content="Latest news and updates from Blitzball Labs.">
 <link rel="icon" href="logo.png" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/index.css">
 <style>
   .blog-wrap{ max-width:860px; margin:0 auto; padding:140px 24px 80px; }
   .blog-head{ margin-bottom:40px; }
@@ -24,24 +22,11 @@
   .blog-empty{ color:#6b7689; text-align:center; padding:60px 0; }
   .blog-loading{ color:#6b7689; text-align:center; padding:60px 0; }
 </style>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pages.css">
 </head>
 <body>
-
-<nav class="nav">
-  <a href="index.html" class="nav-brand">
-    <img src="logo.png" alt="Blitzball Labs">
-    <span class="brand-text">Blitzball<em>Labs</em></span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="index.html#products">Products</a></li>
-    <li><a href="index.html#tech">Technology</a></li>
-    <li><a href="blog.html" class="active">Blog</a></li>
-  </ul>
-  <div class="nav-actions">
-    <a href="login.html" class="nav-login">Account</a>
-    <a href="blitz.html" class="nav-cta">Try Blitz →</a>
-  </div>
-</nav>
+<header class="site-header"><a href="index.html">Blitzball Labs</a></header>
 
 <div class="blog-wrap">
   <div class="blog-head">
@@ -52,12 +37,8 @@
   <div id="posts"><div class="blog-loading">Loading…</div></div>
 </div>
 
-<footer class="foot">
-  <div class="foot-bot">
-    <span>© 2026 Blitzball Labs (北京市闪电球娱乐有限公司) · Native AI · made with C++ and care</span>
-    <span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund</a> · <a href="mailto:929115409@qq.com">Contact</a></span>
-  </div>
-</footer>
+<footer class="site-footer"></footer>
+<script src="assets/js/site.js"></script>
 
 <script>
 (function(){
@@ -66,8 +47,8 @@
   var dev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol==='file:';
   var API = (dev ? 'http://localhost:8090' : '') + '/api/posts';
   var TXT = {
-    en:{ title:"Latest News", sub:"Updates, releases, and behind-the-scenes from Blitzball Labs.", empty:"No posts yet — check back soon.", load:"Loading…", err:"Could not load posts (is the backend running on :8090?)." },
-    zh:{ title:"最新动态", sub:"来自 Blitzball Labs 的更新、发布与幕后。", empty:"还没有文章，敬请期待。", load:"加载中…", err:"无法加载文章（后端 8090 端口在运行吗？）。" }
+    en:{ title:"Latest News", sub:"Updates, releases, and behind-the-scenes from Blitzball Labs.", empty:"No posts yet — check back soon.", load:"Loading…", err:"News is temporarily unavailable. Please try again later." },
+    zh:{ title:"最新动态", sub:"来自 Blitzball Labs 的更新、发布与幕后。", empty:"还没有文章，敬请期待。", load:"加载中…", err:"暂时无法加载动态，请稍后再试。" }
   };
   function lang(){ var l = localStorage.getItem('bb_lang') || (document.documentElement.lang||'en'); return l==='zh'?'zh':'en'; }
   function esc(s){ return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }

@@ -10,7 +10,7 @@
 
   var TXT = {
     en: {
-      eyebrow: 'Licensed download', h1a: 'Your key.', h1b: 'Your build.',
+      eyebrow: 'Licensed download', h1a: 'Download', h1b: 'your app',
       lede: "Enter the license key we emailed you after checkout. We'll unlock the installers for every platform — the download starts automatically.",
       paid_t: 'Payment received — thank you!',
       paid_s: 'Your license key is on its way by email (usually within a minute). Paste it below to start the download.',
@@ -31,7 +31,7 @@
       e_net: 'Could not reach our servers. Check your connection and try again.'
     },
     zh: {
-      eyebrow: '凭序列号下载', h1a: '你的序列号。', h1b: '你的安装包。',
+      eyebrow: '已购软件', h1a: '下载', h1b: '安装包',
       lede: '输入付款后发送到你邮箱的序列号，我们会为你解锁全部平台的安装包 —— 下载会自动开始。',
       paid_t: '已收到付款，感谢支持！',
       paid_s: '序列号正在通过邮件发送给你（通常一分钟内到达）。把它粘贴到下面即可开始下载。',
@@ -136,7 +136,7 @@
   function renderFiles(data) {
     var d = t();
     var prod = themeFor(data.product);
-    okProd.textContent = data.product_name || prod.name;
+    okProd.textContent = prod.name;
 
     var mine = detectOS();
     filesBox.innerHTML = data.files.map(function (f) {
@@ -203,6 +203,7 @@
     var pending = q.get('p');
     try { pending = pending || localStorage.getItem('bb_pending_product'); } catch (e) {}
 
+    if (pending === 'blitzcode') pending = 'closecrab';
     if (pending && P.PRODUCTS[pending]) {
       document.body.setAttribute('data-theme', P.PRODUCTS[pending].theme);
       keyIn.placeholder = P.PRODUCTS[pending].prefix + '-XXXX-XXXX-XXXX-XXXX';

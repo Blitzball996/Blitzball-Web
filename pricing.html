@@ -4,41 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pricing — Blitzball Labs</title>
-<meta name="description" content="Blitzball Labs pricing — choose Blitz DAW or CloseCrab. One-time purchase, lifetime license. Global cards, Alipay, PayPal.">
+<meta name="description" content="Blitzball Labs pricing — choose Blitz DAW or BlitzCode. One-time purchase, lifetime license. Global cards, Alipay, PayPal.">
 <link rel="icon" href="logo.png" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/index.css">
+<link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/pricing.css">
 </head>
 <body data-theme="hub">
-
-<!-- animated backdrop; theme-reactive -->
-<div class="px-bg">
-  <div class="px-orb px-orb1"></div>
-  <div class="px-orb px-orb2"></div>
-  <div class="px-orb px-orb3"></div>
-  <div class="px-beam"></div>
-</div>
-<div class="bg-grid"></div><div class="bg-noise"></div><div class="vignette"></div>
-
-<nav class="nav">
-  <a href="index.html" class="nav-brand"><img src="logo.png" alt="Blitzball Labs"><span class="brand-text">Blitzball<em>Labs</em></span></a>
-  <ul class="nav-links">
-    <li><a href="index.html#products">Products</a></li>
-    <li><a href="pricing.html" class="active">Pricing</a></li>
-    <li><a href="download.html">Download</a></li>
-    <li><a href="gateway.html">API</a></li>
-    <li><a href="blog.html">Blog</a></li>
-  </ul>
-  <div class="nav-actions"><a href="login.html" class="nav-login">Account</a><a href="#choose" class="nav-cta">Get started →</a></div>
-</nav>
+<header class="site-header"><a href="index.html">Blitzball Labs</a></header>
 
 <!-- ============ STEP 1 · PRODUCT CHOOSER ============ -->
 <section class="px-wrap" id="choose">
   <div class="px-head">
-    <div class="px-eyebrow"><i></i><span data-t="eyebrow">Step 1 — pick your tool</span></div>
-    <h1><span data-t="h1a">Which one are you</span> <span class="px-grad" data-t="h1b">buying today?</span></h1>
-    <p data-t="lede">Two very different tools, one very simple deal: pay once, own it forever. Pick a product to see its pricing.</p>
+    <div class="px-eyebrow"><i></i><span data-t="eyebrow">Pricing</span></div>
+    <h1><span data-t="h1a">Desktop</span> <span class="px-grad" data-t="h1b">licenses</span></h1>
+    <p data-t="lede">Choose an app to compare licenses. Each purchase includes v1.x updates.</p>
   </div>
 
   <div class="px-cards">
@@ -57,15 +36,14 @@
         <span class="px-card-price"><small>$</small>150 <i data-t="once_s">one-time</i></span>
         <span class="px-card-cta" data-t="see">See Blitz pricing →</span>
       </span>
-      <span class="px-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
     </button>
 
-    <!-- CloseCrab -->
-    <button class="px-card px-card-crab" data-product="closecrab" aria-label="CloseCrab pricing">
+    <!-- BlitzCode -->
+    <button class="px-card px-card-crab" data-product="closecrab" aria-label="BlitzCode pricing">
       <span class="px-card-glow"></span>
       <span class="px-card-body">
         <span class="px-card-ico">⌗</span>
-        <span class="px-card-name">Close<em>Crab</em></span>
+        <span class="px-card-name">Blitz<em>Code</em></span>
         <span class="px-card-tag" data-t="c_tag">Terminal-native AI coding agent</span>
         <span class="px-card-meta">
           <b>1M</b><i data-t="c_m1">token context</i>
@@ -73,7 +51,7 @@
           <b>3.2MB</b><i data-t="c_m3">single binary</i>
         </span>
         <span class="px-card-price"><small>$</small>29<sup class="px-cents">.99</sup> <i data-t="once_s">one-time</i></span>
-        <span class="px-card-cta" data-t="see2">See CloseCrab pricing →</span>
+        <span class="px-card-cta" data-t="see2">See BlitzCode pricing →</span>
       </span>
     </button>
   </div>
@@ -87,7 +65,7 @@
     <button class="px-back" id="pxBack">← <span data-t="back">All products</span></button>
     <div class="px-switch">
       <button data-goto="blitz" class="px-sw-b">Blitz DAW</button>
-      <button data-goto="closecrab" class="px-sw-c">CloseCrab</button>
+      <button data-goto="closecrab" class="px-sw-c">BlitzCode</button>
     </div>
   </div>
 
@@ -105,7 +83,8 @@
   <p class="px-note px-note-dim"><span data-t="note2">30-day refund policy ·</span> <a href="refund.html" data-t="note3">Refund policy</a> · <a href="terms.html" data-t="note4">Terms</a></p>
 </section>
 
-<footer class="foot"><div class="foot-bot"><span>© 2026 Blitzball Labs (北京市闪电球娱乐有限公司) · Native AI · made with C++ and care</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund</a> · <a href="mailto:929115409@qq.com">Contact</a></span></div></footer>
+<footer class="site-footer"></footer>
+<script src="assets/js/site.js"></script>
 
 <script src="assets/js/pay-config.js"></script>
 <script src="assets/js/pricing.js"></script>

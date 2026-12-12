@@ -44,10 +44,10 @@
     },
     closecrab: {
       id: 'closecrab',
-      name: 'CloseCrab',
+      name: 'BlitzCode',
       tagline_en: 'Terminal-native AI coding agent',
       tagline_zh: '终端原生 AI 编程智能体',
-      page: 'closecrab.html',
+      page: 'blitzcode.html',
       css: 'assets/css/pricing-closecrab.css',
       theme: 'closecrab',
       accent: '#00ffd5',
@@ -56,7 +56,7 @@
       icon: '⌗',
       prefix: 'CCPR',
       tiers: {
-        /* CloseCrab Pro is priced at 29.99 on Creem — keep these two in sync */
+        /* BlitzCode Pro is priced at 29.99 on Creem — keep these two in sync */
         pro: { usd: 29.99, kind: 'once' },
         team: { usd: 119.99, kind: 'once', seats: 5 }
       }

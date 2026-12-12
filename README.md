@@ -4,9 +4,15 @@
 
 ---
 
+## Design and compatibility
+
+The site ships as static HTML. Shared navigation and typography live in `assets/js/site.js` and `assets/css/site.css`. Art, fonts and playable media are local assets. Keep the optimized `assets/video/blitz-demo.mp4` in Git. The larger source trailer stays local.
+
+BlitzCode uses `blitzcode.html` and `blitzcode-mobile.html`. Legacy URLs redirect with the original query string and fragment. Pricing and downloads accept both `?p=blitzcode` and `?p=closecrab`. The internal product key, license prefixes, existing GitHub artifacts and translation filenames remain compatible with earlier releases.
+
 ## English
 
-Official company website for **Blitzball Analytics** — showcasing our AI-powered products (Blitz DAW, CloseCrab AI Assistant), customer accounts, pricing, legal pages, and blog.
+Official company website for **Blitzball Labs** — showcasing our AI-powered products (Blitz DAW, BlitzCode AI Assistant), customer accounts, pricing, legal pages, and blog.
 
 ### Features
 
@@ -16,7 +22,7 @@ Official company website for **Blitzball Analytics** — showcasing our AI-power
 - **Pricing Page** — Open-core model with feature comparison
 - **Legal Pages** — Terms, Privacy, Refund policies (aligned to Paddle as MOR)
 - **Blog** — Latest news and updates (bilingual)
-- **Mobile Remote Control** — Cross-link to CloseCrab mobile access
+- **Mobile Remote Control** — Cross-link to BlitzCode mobile access
 - **One-Click Scripts** — `start.bat` / `stop.bat` for local development
 
 ### Quick Start
@@ -42,8 +48,8 @@ CompanyWebsite/
 ├── terms.html              # Terms of service
 ├── privacy.html         # Privacy policy
 ├── refund.html        # Refund policy
-├── closecrab.html      # CloseCrab product page
-├── closecrab-mobile.html   # CloseCrab mobile remote guide
+├── blitzcode.html      # BlitzCode product page
+├── blitzcode-mobile.html   # BlitzCode mobile remote guide
 ├── blitz.html              # Blitz DAW product page
 ├── i18n/                   # 12-language scaffolds (zh-CN, en, ja, es, fr...)
 │   ├── account/            # Account page translations
@@ -59,10 +65,10 @@ The site connects to `CompanyWebsite-Backend` for:
 - Customer account operations (login/register/logout)
 - License lookup (serial number by email)
 - Payment webhook (Paddle → auto-issue license)
-- Team leaderboard (when CloseCrab Team Mode is enabled)
+- Team leaderboard (when BlitzCode Team Mode is enabled)
 
 Set backend URL via env-aware config:
-- **Development**: `http://localhost:8080`
+- **Development**: `http://localhost:8090`
 - **Production**: Same-origin (relative URLs)
 
 ### i18n System
@@ -77,13 +83,17 @@ Supported languages: `zh-CN`, `en`, `ja`, `es`, `fr`, `de`, `ru`, `ar`, `pt`, `i
 
 ### License
 
-Proprietary. © 2024-2026 Blitzball Analytics. All rights reserved.
+Proprietary. © 2024-2026 Blitzball Labs. All rights reserved.
 
 ---
 
 ## 中文
 
-**Blitzball Analytics** 官网 — 展示 AI 驱动产品（Blitz 音频工作站、CloseCrab AI 助手）、客户账户、定价、法律页面和博客。
+新版官网可直接作为静态文件部署。共享导航和样式分别位于 `assets/js/site.js` 和 `assets/css/site.css`。请保留 `assets/art`、`assets/fonts` 和 `assets/video` 中的网页资源。4K 源视频留在本地，线上使用压缩版 `blitz-demo.mp4`。
+
+旧版产品和手机遥控链接会带着查询参数和锚点跳转到 BlitzCode。定价、下载支持新旧两种产品参数。内部商品标识、授权前缀、已发布安装包地址和翻译文件名继续沿用旧值。
+
+**Blitzball Labs** 官网 — 展示 AI 驱动产品（Blitz 音频工作站、BlitzCode AI 助手）、客户账户、定价、法律页面和博客。
 
 ### 功能
 
@@ -93,7 +103,7 @@ Proprietary. © 2024-2026 Blitzball Analytics. All rights reserved.
 - **定价页面** — Open-core 模式功能对比
 - **法律页面** — 条款、隐私、退款政策（对齐 Paddle 作为 MOR）
 - **博客** — 最新消息和更新（双语）
-- **手机遥控** — 跨链接到 CloseCrab 手机访问
+- **手机遥控** — 跨链接到 BlitzCode 手机访问
 - **一键脚本** — `start.bat` / `stop.bat` 本地开发
 
 ### 快速开始
@@ -119,8 +129,8 @@ CompanyWebsite/
 ├── terms.html          # 服务条款
 ├── privacy.html         # 隐私政策
 ├── refund.html           # 退款政策
-├── closecrab.html          # CloseCrab 产品页
-├── closecrab-mobile.html   # CloseCrab 手机遥控指南
+├── blitzcode.html          # BlitzCode 产品页
+├── blitzcode-mobile.html   # BlitzCode 手机遥控指南
 ├── blitz.html           # Blitz DAW 产品页
 ├── i18n/              # 12 语言脚手架（zh-CN、en、ja、es、fr...）
 │   ├── account/            # 账户页面翻译
@@ -136,10 +146,10 @@ CompanyWebsite/
 - 客户账户操作（登录/注册/登出）
 - 许可证查询（邮箱查序列号）
 - 支付 webhook（Paddle → 自动发码）
-- 团队排行榜（CloseCrab 团队模式启用时）
+- 团队排行榜（BlitzCode 团队模式启用时）
 
 后端 URL 通过环境配置：
-- **开发**: `http://localhost:8080`
+- **开发**: `http://localhost:8090`
 - **生产**: 同源（相对 URL）
 
 ### i18n 系统
@@ -154,4 +164,4 @@ node build_i18n.js
 
 ### 许可证
 
-专有。© 2024-2026 Blitzball Analytics。保留所有权利。
+专有。© 2024-2026 Blitzball Labs。保留所有权利。

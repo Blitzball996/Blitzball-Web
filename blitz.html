@@ -6,203 +6,38 @@
 <title>Blitz DAW — AI-Native Digital Audio Workstation | Blitzball Labs</title>
 <meta name="description" content="Blitz is an AI-native DAW with 261 instruments, 4OSC synth, Faust DSP effects, and intelligent composition. Professional music production powered by AI.">
 <link rel="icon" href="logo.png" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/blitz.css">
 <link rel="stylesheet" href="assets/css/video.css">
-<style>
-/* === Mockup animations === */
-@keyframes meterBounce{0%,100%{height:30%}25%{height:60%}50%{height:85%}75%{height:45%}}
-@keyframes meterBounce2{0%,100%{height:50%}33%{height:75%}66%{height:35%}}
-@keyframes meterBounce3{0%,100%{height:70%}50%{height:90%}}
-@keyframes meterBounce4{0%,100%{height:25%}40%{height:55%}80%{height:40%}}
-@keyframes meterBounce5{0%,100%{height:60%}50%{height:80%}}
-.mxr-strip{position:relative}
-.mxr-strip .mxr-cap{position:absolute;left:-2px;right:-2px;height:4px;border-radius:2px;animation:meterBounce 1.4s ease-in-out infinite}
-.mxr-strip.s2 .mxr-cap{animation:meterBounce2 1.7s ease-in-out infinite}
-.mxr-strip.s3 .mxr-cap{animation:meterBounce3 2.1s ease-in-out infinite}
-.mxr-strip.s4 .mxr-cap{animation:meterBounce4 1.9s ease-in-out infinite}
-.mxr-strip.s5 .mxr-cap{animation:meterBounce5 2.4s ease-in-out infinite}
-@keyframes keyPress{0%,90%,100%{transform:translateY(0);box-shadow:none;filter:brightness(1)}45%{transform:translateY(2px);box-shadow:0 0 18px var(--cyan),inset 0 0 12px rgba(6,214,160,0.5);filter:brightness(1.25)}}
-.kbd-key{animation:keyPress 3.2s ease-in-out infinite}
-.kbd-key.d1{animation-delay:0s}
-.kbd-key.d2{animation-delay:.4s}
-.kbd-key.d3{animation-delay:.8s}
-.kbd-key.d4{animation-delay:1.2s}
-.kbd-key.d5{animation-delay:1.6s}
-@keyframes knobSpin{0%{transform:rotate(-45deg)}50%{transform:rotate(135deg)}100%{transform:rotate(-45deg)}}
-.knob-pointer{animation:knobSpin 5s ease-in-out infinite}
-.knob-pointer.d1{animation-delay:.5s}
-.knob-pointer.d2{animation-delay:1s}
-.knob-pointer.d3{animation-delay:1.5s}
-@keyframes faderSlide{0%,100%{width:30%}50%{width:75%}}
-@keyframes faderSlide2{0%,100%{width:55%}50%{width:90%}}
-@keyframes faderSlide3{0%,100%{width:25%}50%{width:70%}}
-.fx-bar{animation:faderSlide 3.6s ease-in-out infinite}
-.fx-bar.d1{animation-delay:.4s;animation-name:faderSlide2}
-.fx-bar.d2{animation-delay:.8s;animation-name:faderSlide3}
-.fx-bar.d3{animation-delay:1.2s}
-.fx-bar.d4{animation-delay:1.6s;animation-name:faderSlide2}
-@keyframes wavePulse{0%,100%{transform:scaleY(0.8)}50%{transform:scaleY(1.4)}}
-.wave-svg path{animation:wavePulse 1.6s ease-in-out infinite;transform-origin:center}
-@keyframes notePulse{0%,100%{opacity:0.85;filter:brightness(1)}50%{opacity:1;filter:brightness(1.3) drop-shadow(0 0 8px currentColor)}}
-.midi-note{animation:notePulse 2s ease-in-out infinite}
-.midi-note.n2{animation-delay:.2s}
-.midi-note.n3{animation-delay:.4s}
-.midi-note.n4{animation-delay:.6s}
-@keyframes playheadMove{0%{left:0}100%{left:100%}}
-@keyframes pianoKeyHit{0%,80%,100%{background:linear-gradient(180deg,#f5eeff,#d8d0e8 70%,#b8b0c8);box-shadow:inset 0 -2px 0 rgba(0,0,0,0.2),inset 0 -8px 8px rgba(139,92,246,0.08)}40%{background:linear-gradient(180deg,var(--cyan-bright),var(--cyan) 70%,var(--cyan-deep));box-shadow:0 0 20px var(--cyan-bright),inset 0 -2px 0 rgba(0,0,0,0.3),inset 0 -8px 12px rgba(6,214,160,0.6)}}
-@keyframes blackKeyHit{0%,80%,100%{background:linear-gradient(180deg,#3a2a52,#1a0a2a 70%,#0a0418);box-shadow:0 4px 8px rgba(0,0,0,0.5),inset 0 -2px 0 rgba(0,0,0,0.4)}40%{background:linear-gradient(180deg,var(--purple-light),var(--purple) 70%,var(--purple-deep));box-shadow:0 0 18px var(--purple-light),0 4px 8px rgba(0,0,0,0.5),inset 0 -2px 0 rgba(0,0,0,0.4)}}
-.pk-white{animation:pianoKeyHit 4s ease-in-out infinite}
-.pk-black{animation:blackKeyHit 4s ease-in-out infinite}
-.pk-white.d1{animation-delay:0s}
-.pk-white.d2{animation-delay:.5s}
-.pk-white.d3{animation-delay:1s}
-.pk-white.d4{animation-delay:1.5s}
-.pk-white.d5{animation-delay:2s}
-.pk-white.d6{animation-delay:2.5s}
-.pk-white.d7{animation-delay:3s}
-.pk-black.d1{animation-delay:.25s}
-.pk-black.d2{animation-delay:.75s}
-.pk-black.d3{animation-delay:1.25s}
-.pk-black.d4{animation-delay:1.75s}
-.pk-black.d5{animation-delay:2.25s}
-@keyframes vrtBar{0%,100%{transform:scaleY(0.4)}50%{transform:scaleY(1)}}
-.vrt-bar{transform-origin:bottom;animation:vrtBar 1.4s ease-in-out infinite}
-@keyframes iconFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-4px) rotate(3deg)}}
-.inst-icon{animation:iconFloat 3s ease-in-out infinite}
-.inst-icon.d1{animation-delay:.2s}
-.inst-icon.d2{animation-delay:.4s}
-.inst-icon.d3{animation-delay:.6s}
-.inst-icon.d4{animation-delay:.8s}
-.inst-icon.d5{animation-delay:1s}
-.inst-icon.d6{animation-delay:1.2s}
-.inst-icon.d7{animation-delay:1.4s}
-</style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/product.css">
 </head>
 <body>
-
-<!-- Background -->
-<div id="scene-container"></div>
-<div class="aurora"></div>
-<div class="bg-grid"></div>
-<div class="bg-noise"></div>
-<div class="scanlines"></div>
-<div class="vignette"></div>
-<div class="orb orb-1"></div>
-<div class="orb orb-2"></div>
-<div class="orb orb-3"></div>
-<div class="orb orb-4"></div>
-
-<!-- Nav -->
-<nav class="nav">
-  <a href="index.html" class="nav-brand">
-    <img src="logo.png" alt="Blitzball Labs">
-    <span class="brand-text">Blitzball<em>Labs</em></span>
-    <span class="brand-divider"></span>
-    <span class="brand-product">DAW · STUDIO</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#watch">Watch</a></li>
-    <li><a href="#studio">Studio</a></li>
-    <li><a href="#instruments">Instruments</a></li>
-    <li><a href="#ai">AI</a></li>
-    <li><a href="#piano">Piano roll</a></li>
-    <li><a href="#specs">Specs</a></li>
-    <li><a href="pricing.html">Pricing</a></li>
-    <li><a href="download.html">Download</a></li>
-    <li><a href="#download">Download</a></li>
-  </ul>
-  <div class="nav-actions">
-    <a href="#download" class="nav-cta"><span class="cta-icon">⬇</span><span>Get Blitz</span></a>
-  </div>
-</nav>
-
-<!-- Hero -->
-<section class="hero" id="top">
-  <div class="hero-bg">
-    <div class="hero-vinyl"></div>
-    <div class="hero-orbit"></div>
-  </div>
-  <div class="hero-content">
-    <div class="hero-eyebrow"><span class="dot"></span><span>v1.0 · Studio Edition · Native C++</span></div>
-    <h1 class="hero-title">
-      <span class="line line-1">Compose <em>with</em></span>
-      <span class="line line-2">an AI that <em>understands</em></span>
-      <span class="line line-3">music <em>theory</em>.</span>
-    </h1>
-    <p class="hero-sub">A <strong>native DAW</strong> with 261 instruments, a 4-oscillator synth, Faust DSP effects, and an AI chat assistant that speaks <em>music</em> — chords, automation, mixing. Built on JUCE + Tracktion. Runs offline on your machine.</p>
-    <div class="hero-actions">
-      <a href="#download" class="btn-primary">
-        <span class="btn-glow"></span>
-        <span class="btn-text"><span class="btn-icon">⬇</span><span>Download Blitz v1.0</span></span>
-        <span class="btn-meta">Windows · macOS · Linux · 38 MB</span>
-      </a>
-      <a href="#studio" class="btn-secondary">
-        <span>Explore the studio</span>
-        <span class="btn-arrow">→</span>
-      </a>
-    </div>
-    <div class="hero-meters">
-      <div><div class="stat-label">Latency</div><div class="stat-desc">&lt; 5 ms · ASIO · 64 buf</div></div>
-      <div><div class="stat-label">Instruments</div><div class="stat-desc">261 · General MIDI</div></div>
-      <div><div class="stat-label">AI</div><div class="stat-desc">Chord · automation · mix</div></div>
-      <div><div class="stat-label">Plugins</div><div class="stat-desc">VST3 · CLAP · auto-scan</div></div>
-    </div>
-  </div>
-  <div class="hero-visual" style="position:relative;z-index:2">
-    <!-- CSS-drawn DAW mixer mockup -->
-    <div style="background:linear-gradient(180deg,#0c0524,#14082e);border:1px solid rgba(139,92,246,0.3);border-radius:16px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,0.6),0 0 40px rgba(139,92,246,0.1);max-width:480px">
-      <div style="display:flex;gap:4px;margin-bottom:12px"><span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span><span style="width:10px;height:10px;border-radius:50%;background:#febc2e"></span><span style="width:10px;height:10px;border-radius:50%;background:#28c840"></span><span style="margin-left:auto;font-family:var(--font-mono);font-size:10px;color:var(--text-muted)">Blitz DAW v1.0</span></div>
-      <!-- Channel strips -->
-      <div style="display:flex;gap:6px;margin-bottom:16px">
-        <div style="flex:1;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);border-radius:8px;padding:10px 6px;text-align:center">
-          <div style="font-family:var(--font-mono);font-size:9px;color:var(--purple-light);margin-bottom:8px">KICK</div>
-          <div class="mxr-strip" style="width:6px;height:60px;margin:0 auto;background:linear-gradient(180deg,var(--pink),var(--purple) 60%,#1a0a2a);border-radius:3px;display:flex;flex-direction:column-reverse;overflow:hidden"><div class="mxr-cap" style="background:var(--pink);box-shadow:0 0 8px var(--pink);width:100%;border-radius:2px"></div></div>
-          <div style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);margin-top:6px">-3.2 dB</div>
-        </div>
-        <div style="flex:1;background:rgba(6,214,160,0.06);border:1px solid rgba(6,214,160,0.2);border-radius:8px;padding:10px 6px;text-align:center">
-          <div style="font-family:var(--font-mono);font-size:9px;color:var(--cyan);margin-bottom:8px">BASS</div>
-          <div class="mxr-strip s2" style="width:6px;height:60px;margin:0 auto;background:linear-gradient(180deg,var(--cyan),var(--cyan-deep) 60%,#041a14);border-radius:3px;display:flex;flex-direction:column-reverse;overflow:hidden"><div class="mxr-cap" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan);width:100%;border-radius:2px"></div></div>
-          <div style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);margin-top:6px">-6.0 dB</div>
-        </div>
-        <div style="flex:1;background:rgba(255,214,10,0.06);border:1px solid rgba(255,214,10,0.15);border-radius:8px;padding:10px 6px;text-align:center">
-          <div style="font-family:var(--font-mono);font-size:9px;color:var(--gold);margin-bottom:8px">KEYS</div>
-          <div class="mxr-strip s3" style="width:6px;height:60px;margin:0 auto;background:linear-gradient(180deg,var(--gold),var(--orange) 60%,#1a0a00);border-radius:3px;display:flex;flex-direction:column-reverse;overflow:hidden"><div class="mxr-cap" style="background:var(--gold);box-shadow:0 0 8px var(--gold);width:100%;border-radius:2px"></div></div>
-          <div style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);margin-top:6px">-4.8 dB</div>
-        </div>
-        <div style="flex:1;background:rgba(247,37,133,0.06);border:1px solid rgba(247,37,133,0.15);border-radius:8px;padding:10px 6px;text-align:center">
-          <div style="font-family:var(--font-mono);font-size:9px;color:var(--pink);margin-bottom:8px">PAD</div>
-          <div class="mxr-strip s4" style="width:6px;height:60px;margin:0 auto;background:linear-gradient(180deg,var(--pink),var(--magenta) 60%,#1a0020);border-radius:3px;display:flex;flex-direction:column-reverse;overflow:hidden"><div class="mxr-cap" style="background:var(--pink);box-shadow:0 0 8px var(--pink);width:100%;border-radius:2px"></div></div>
-          <div style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);margin-top:6px">-8.1 dB</div>
-        </div>
-        <div style="flex:1;background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.15);border-radius:8px;padding:10px 6px;text-align:center">
-          <div style="font-family:var(--font-mono);font-size:9px;color:var(--indigo);margin-bottom:8px">MSTR</div>
-          <div class="mxr-strip s5" style="width:6px;height:60px;margin:0 auto;background:linear-gradient(180deg,var(--indigo),var(--purple-deep) 60%,#0a0020);border-radius:3px;display:flex;flex-direction:column-reverse;overflow:hidden"><div class="mxr-cap" style="background:var(--indigo);box-shadow:0 0 8px var(--indigo);width:100%;border-radius:2px"></div></div>
-          <div style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);margin-top:6px">0.0 dB</div>
-        </div>
+<header class="site-header"><a href="index.html">Blitzball Labs</a></header>
+<main>
+  <section class="stage" id="top">
+    <picture class="plate">
+      <source media="(max-width:760px)" srcset="assets/art/blitz-detail.webp">
+      <img src="assets/art/blitz.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="intro">
+      <div class="overline">Music production</div>
+      <h1 dir="ltr">Blitz DAW</h1>
+      <p>Compose, record and mix with 261 instruments, VST3 and CLAP plugins, and an AI assistant that can write directly to your timeline.</p>
+      <div class="calls">
+        <a class="action" href="pricing.html?p=blitz">View pricing ↗</a>
+        <a class="secondary" href="#watch"><i class="play" aria-hidden="true"></i><span>Watch demo</span></a>
       </div>
-      <!-- Mini piano keyboard -->
-      <div style="display:flex;gap:1px;padding:8px 4px;background:rgba(0,0,0,0.3);border-radius:6px">
-        <div style="flex:1;height:28px;background:linear-gradient(180deg,#f0e8ff,#d8d0e8);border-radius:0 0 3px 3px;animation:pianoKeyHit 3.5s ease-in-out infinite;animation-delay:0s"></div>
-        <div style="flex:0.6;height:18px;background:linear-gradient(180deg,#2a1a40,#1a0a2a);border-radius:0 0 2px 2px;margin-top:-2px;z-index:1;animation:blackKeyHit 3.5s ease-in-out infinite;animation-delay:.15s"></div>
-        <div style="flex:1;height:28px;background:linear-gradient(180deg,#f0e8ff,#d8d0e8);border-radius:0 0 3px 3px;animation:pianoKeyHit 3.5s ease-in-out infinite;animation-delay:.3s"></div>
-        <div style="flex:0.6;height:18px;background:linear-gradient(180deg,#2a1a40,#1a0a2a);border-radius:0 0 2px 2px;margin-top:-2px;z-index:1;animation:blackKeyHit 3.5s ease-in-out infinite;animation-delay:.45s"></div>
-        <div style="flex:1;height:28px;background:linear-gradient(180deg,#f0e8ff,#d8d0e8);border-radius:0 0 3px 3px;animation:pianoKeyHit 3.5s ease-in-out infinite;animation-delay:.6s"></div>
-        <div style="flex:1;height:28px;background:linear-gradient(180deg,#f0e8ff,#d8d0e8);border-radius:0 0 3px 3px;animation:pianoKeyHit 3.5s ease-in-out infinite;animation-delay:.9s"></div>
-        <div style="flex:0.6;height:18px;background:linear-gradient(180deg,#2a1a40,#1a0a2a);border-radius:0 0 2px 2px;margin-top:-2px;z-index:1;animation:blackKeyHit 3.5s ease-in-out infinite;animation-delay:.75s"></div>
-        <div style="flex:1;height:28px;background:linear-gradient(180deg,#f0e8ff,#d8d0e8);border-radius:0 0 3px 3px;animation:pianoKeyHit 3.5s ease-in-out infinite;animation-delay:1.2s"></div>
-        <div style="flex:0.6;height:18px;background:linear-gradient(180deg,#2a1a40,#1a0a2a);border-radius:0 0 2px 2px;margin-top:-2px;z-index:1;animation:blackKeyHit 3.5s ease-in-out infinite;animation-delay:1.05s"></div>
-        <div style="flex:1;height:28px;background:linear-gradient(180deg,#f0e8ff,#d8d0e8);border-radius:0 0 3px 3px;animation:pianoKeyHit 3.5s ease-in-out infinite;animation-delay:1.5s"></div>
-        <div style="flex:0.6;height:18px;background:linear-gradient(180deg,#2a1a40,#1a0a2a);border-radius:0 0 2px 2px;margin-top:-2px;z-index:1;animation:blackKeyHit 3.5s ease-in-out infinite;animation-delay:1.35s"></div>
-        <div style="flex:1;height:28px;background:linear-gradient(180deg,#f0e8ff,#d8d0e8);border-radius:0 0 3px 3px;animation:pianoKeyHit 3.5s ease-in-out infinite;animation-delay:1.8s"></div>
-        <div style="flex:1;height:28px;background:linear-gradient(180deg,#e8e0ff,#d0c8e0);border-radius:0 0 3px 3px;box-shadow:inset 0 -2px 4px rgba(139,92,246,0.4)"></div>
-      </div>
-      <div style="text-align:center;font-family:var(--font-mono);font-size:10px;color:var(--text-muted);margin-top:8px;letter-spacing:0.1em">Musical Typing · Ctrl+K · C4–C5</div>
     </div>
-  </div>
-</section>
-
+  </section>
+  <nav class="chapters" aria-label="Blitz DAW">
+    <a href="#watch">Demo</a>
+    <a href="#studio">Studio</a>
+    <a href="#instruments">Presets</a>
+    <a href="#ai">Assistant</a>
+    <a href="#piano">Keyboard</a>
+    <a href="#specs">Specs</a>
+    <a href="#download">License</a>
+  </nav>
 <!-- Stats -->
 <section class="stats-section">
   <div class="stats-grid">
@@ -210,27 +45,24 @@
     <div class="stat-cell stat-cyan"><div class="stat-icon">◉</div><div class="stat-val">26</div><div class="stat-label">4OSC presets</div><div class="stat-desc">factory bank</div></div>
     <div class="stat-cell stat-pink"><div class="stat-icon">⌬</div><div class="stat-val">5<em>fx</em></div><div class="stat-label">Faust DSP effects</div><div class="stat-desc">shimmer · tape · warm</div></div>
     <div class="stat-cell stat-gold"><div class="stat-icon">∞</div><div class="stat-val">∞</div><div class="stat-label">Tracks</div><div class="stat-desc">no track limit</div></div>
-    <div class="stat-cell stat-blue"><div class="stat-icon">⌖</div><div class="stat-val">&lt;5<em>ms</em></div><div class="stat-label">Audio round-trip</div><div class="stat-desc">ASIO · 64 samples</div></div>
-    <div class="stat-cell stat-orange"><div class="stat-icon">⎔</div><div class="stat-val">VST3</div><div class="stat-label">+ CLAP plugins</div><div class="stat-desc">auto-scan on launch</div></div>
-    <div class="stat-cell stat-magenta"><div class="stat-icon">◐</div><div class="stat-val">AI</div><div class="stat-label">Chat assistant</div><div class="stat-desc">music-aware</div></div>
-    <div class="stat-cell stat-green"><div class="stat-icon">◍</div><div class="stat-val">MIT</div><div class="stat-label">Open source</div><div class="stat-desc">no telemetry</div></div>
   </div>
 </section>
 
 <!-- Trailer -->
 <section class="vshow" id="watch">
   <div class="vshow-head reveal">
-    <div class="vshow-eyebrow">Watch · 100% AI-composed</div>
-    <h2>Every note you hear was <em>written by the AI</em>.</h2>
+    <div class="vshow-eyebrow">Music demo</div>
+    <h2>A track made in Blitz</h2>
     <p>Composition, arrangement, mixing, EQ, effect chains, note velocities and expression curves — all generated inside Blitz. No human editing pass, no session players, no outside mastering. This is raw output.</p>
   </div>
 
   <div class="vframe reveal"
        data-yt=""
        data-bili=""
-       data-src="assets/video/blitz-trailer.mp4"
+       data-src="assets/video/blitz-demo.mp4"
        data-title="Blitz DAW — AI-composed demo">
     <button class="vframe-poster" type="button" aria-label="Play the Blitz DAW demo video">
+      <img src="assets/art/studio.webp" alt="" loading="lazy">
       <span class="vframe-play" aria-hidden="true"></span>
       <span class="vframe-label">Play demo</span>
     </button>
@@ -260,13 +92,13 @@
 <section class="studio-section" id="studio">
   <div class="section-head">
     <div class="section-tag"><i></i> Studio</div>
-    <h2 class="section-title">Everything a <em>studio</em> needs, in one app.</h2>
-    <p class="section-sub">From multi-track tracking to Faust-powered effects to a Logic-style musical typing keyboard — Blitz ships the studio, not a starting kit.</p>
+    <h2 class="section-title">Inside the studio</h2>
+    <p class="section-sub">Record audio and MIDI on the same timeline, then shape the mix with built-in instruments and effects.</p>
   </div>
   <div class="studio-grid">
     <!-- Card 1: 261 GM Instruments - Browser UI -->
     <div class="studio-card studio-large">
-      <div style="padding:20px;background:linear-gradient(180deg,#0a0418,#14082e);min-height:240px">
+      <div style="padding:20px;background:linear-gradient(180deg,#151515,#232323);min-height:240px">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.18em;color:var(--purple-light)">INSTRUMENT BROWSER</span><span style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted)">261 patches</span></div>
         <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(0,0,0,0.4);border:1px solid var(--border);border-radius:6px;margin-bottom:12px"><span style="color:var(--text-muted);font-size:12px">&#x2315;</span><span style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim)">grand piano</span><span style="margin-left:auto;font-family:var(--font-mono);font-size:9px;color:var(--cyan)">12 results</span></div>
         <div style="display:grid;grid-template-columns:120px 1fr;gap:10px">
@@ -281,7 +113,7 @@
             <div style="padding:6px 10px;font-family:var(--font-mono);font-size:10px;color:var(--text-dim);display:flex;justify-content:space-between"><span>FX</span><span style="opacity:0.5">73</span></div>
           </div>
           <div style="background:rgba(0,0,0,0.3);border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:2px;max-height:170px;overflow:hidden">
-            <div style="padding:6px 10px;font-family:var(--font-mono);font-size:10.5px;color:#fff;background:linear-gradient(90deg,rgba(139,92,246,0.3),rgba(247,37,133,0.15));border-left:2px solid var(--cyan);border-radius:3px;display:flex;justify-content:space-between"><span>&#9834; Acoustic Grand Piano</span><span style="color:var(--cyan);opacity:0.7">001</span></div>
+            <div style="padding:6px 10px;font-family:var(--font-mono);font-size:10.5px;color:#fff;background:linear-gradient(90deg,rgba(254,103,40,0.3),rgba(247,37,133,0.15));border-left:2px solid var(--cyan);border-radius:3px;display:flex;justify-content:space-between"><span>&#9834; Acoustic Grand Piano</span><span style="color:var(--cyan);opacity:0.7">001</span></div>
             <div style="padding:6px 10px;font-family:var(--font-mono);font-size:10.5px;color:var(--text-dim);display:flex;justify-content:space-between"><span>&#9834; Bright Acoustic Piano</span><span style="opacity:0.5">002</span></div>
             <div style="padding:6px 10px;font-family:var(--font-mono);font-size:10.5px;color:var(--text-dim);display:flex;justify-content:space-between"><span>&#9834; Electric Grand Piano</span><span style="opacity:0.5">003</span></div>
             <div style="padding:6px 10px;font-family:var(--font-mono);font-size:10.5px;color:var(--text-dim);display:flex;justify-content:space-between"><span>&#9834; Honky-Tonk Piano</span><span style="opacity:0.5">004</span></div>
@@ -299,21 +131,21 @@
 
     <!-- Card 2: 4OSC Synth - full panel with 4 oscillators + knobs + ADSR -->
     <div class="studio-card">
-      <div style="padding:16px;background:linear-gradient(180deg,#0a0418,#14082e);min-height:240px">
+      <div style="padding:16px;background:linear-gradient(180deg,#151515,#232323);min-height:240px">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.18em;color:var(--cyan)">4OSC SYNTHESIZER</span><span style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted)">Sub Wobble</span></div>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:12px">
-          <div style="background:linear-gradient(180deg,rgba(139,92,246,0.3),rgba(139,92,246,0.08));border:1px solid var(--purple);border-radius:4px;padding:5px;text-align:center"><svg width="100%" height="14" viewBox="0 0 40 14"><path d="M0 7 Q 10 0 20 7 T 40 7" stroke="var(--cyan-bright)" stroke-width="1.5" fill="none"/></svg><div style="font-family:var(--font-mono);font-size:7.5px;color:var(--purple-light);margin-top:2px">OSC 1 SIN</div></div>
+          <div style="background:linear-gradient(180deg,rgba(254,103,40,0.3),rgba(254,103,40,0.08));border:1px solid var(--purple);border-radius:4px;padding:5px;text-align:center"><svg width="100%" height="14" viewBox="0 0 40 14"><path d="M0 7 Q 10 0 20 7 T 40 7" stroke="var(--cyan-bright)" stroke-width="1.5" fill="none"/></svg><div style="font-family:var(--font-mono);font-size:7.5px;color:var(--purple-light);margin-top:2px">OSC 1 SIN</div></div>
           <div style="background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:4px;padding:5px;text-align:center"><svg width="100%" height="14" viewBox="0 0 40 14"><path d="M0 12 L 10 2 L 10 12 L 20 2 L 20 12 L 30 2 L 30 12 L 40 2" stroke="var(--cyan)" stroke-width="1.2" fill="none" opacity="0.6"/></svg><div style="font-family:var(--font-mono);font-size:7.5px;color:var(--text-dim);margin-top:2px">OSC 2 SAW</div></div>
           <div style="background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:4px;padding:5px;text-align:center"><svg width="100%" height="14" viewBox="0 0 40 14"><path d="M0 12 L 0 2 L 10 2 L 10 12 L 20 12 L 20 2 L 30 2 L 30 12 L 40 12" stroke="var(--cyan)" stroke-width="1.2" fill="none" opacity="0.6"/></svg><div style="font-family:var(--font-mono);font-size:7.5px;color:var(--text-dim);margin-top:2px">OSC 3 SQR</div></div>
           <div style="background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:4px;padding:5px;text-align:center"><svg width="100%" height="14" viewBox="0 0 40 14"><path d="M0 12 L 10 2 L 20 12 L 30 2 L 40 12" stroke="var(--cyan)" stroke-width="1.2" fill="none" opacity="0.6"/></svg><div style="font-family:var(--font-mono);font-size:7.5px;color:var(--text-dim);margin-top:2px">OSC 4 TRI</div></div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px">
-          <div style="text-align:center"><div style="width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#5a4a7a,#2a1a40 60%,#0a0218);border:2px solid var(--purple-light);margin:0 auto;position:relative;box-shadow:0 4px 14px rgba(139,92,246,0.45),inset 0 2px 4px rgba(255,255,255,0.12)"><div style="position:absolute;top:50%;left:50%;width:3px;height:16px;background:var(--cyan-bright);border-radius:2px;box-shadow:0 0 8px var(--cyan-bright);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(-45deg);animation:knobSpin 5s ease-in-out infinite"></div></div><div style="font-family:var(--font-mono);font-size:8px;color:var(--purple-light);margin-top:4px;letter-spacing:0.08em">CUTOFF</div></div>
-          <div style="text-align:center"><div style="width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#5a4a7a,#2a1a40 60%,#0a0218);border:2px solid var(--purple-light);margin:0 auto;position:relative;box-shadow:0 4px 14px rgba(139,92,246,0.45),inset 0 2px 4px rgba(255,255,255,0.12)"><div style="position:absolute;top:50%;left:50%;width:3px;height:16px;background:var(--cyan-bright);border-radius:2px;box-shadow:0 0 8px var(--cyan-bright);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(60deg);animation:knobSpin 5s ease-in-out infinite;animation-delay:.7s"></div></div><div style="font-family:var(--font-mono);font-size:8px;color:var(--purple-light);margin-top:4px;letter-spacing:0.08em">RESO</div></div>
+          <div style="text-align:center"><div style="width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#5a4a7a,#2a1a40 60%,#0a0218);border:2px solid var(--purple-light);margin:0 auto;position:relative;box-shadow:0 4px 14px rgba(254,103,40,0.45),inset 0 2px 4px rgba(255,255,255,0.12)"><div style="position:absolute;top:50%;left:50%;width:3px;height:16px;background:var(--cyan-bright);border-radius:2px;box-shadow:0 0 8px var(--cyan-bright);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(-45deg);animation:knobSpin 5s ease-in-out infinite"></div></div><div style="font-family:var(--font-mono);font-size:8px;color:var(--purple-light);margin-top:4px;letter-spacing:0.08em">CUTOFF</div></div>
+          <div style="text-align:center"><div style="width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#5a4a7a,#2a1a40 60%,#0a0218);border:2px solid var(--purple-light);margin:0 auto;position:relative;box-shadow:0 4px 14px rgba(254,103,40,0.45),inset 0 2px 4px rgba(255,255,255,0.12)"><div style="position:absolute;top:50%;left:50%;width:3px;height:16px;background:var(--cyan-bright);border-radius:2px;box-shadow:0 0 8px var(--cyan-bright);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(60deg);animation:knobSpin 5s ease-in-out infinite;animation-delay:.7s"></div></div><div style="font-family:var(--font-mono);font-size:8px;color:var(--purple-light);margin-top:4px;letter-spacing:0.08em">RESO</div></div>
           <div style="text-align:center"><div style="width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#5a4a7a,#2a1a40 60%,#0a0218);border:2px solid var(--pink);margin:0 auto;position:relative;box-shadow:0 4px 14px rgba(247,37,133,0.4),inset 0 2px 4px rgba(255,255,255,0.12)"><div style="position:absolute;top:50%;left:50%;width:3px;height:16px;background:var(--pink);border-radius:2px;box-shadow:0 0 8px var(--pink);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(-20deg);animation:knobSpin 5s ease-in-out infinite;animation-delay:1.4s"></div></div><div style="font-family:var(--font-mono);font-size:8px;color:var(--pink);margin-top:4px;letter-spacing:0.08em">DRIVE</div></div>
           <div style="text-align:center"><div style="width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#5a4a7a,#2a1a40 60%,#0a0218);border:2px solid var(--gold);margin:0 auto;position:relative;box-shadow:0 4px 14px rgba(255,214,10,0.35),inset 0 2px 4px rgba(255,255,255,0.12)"><div style="position:absolute;top:50%;left:50%;width:3px;height:16px;background:var(--gold);border-radius:2px;box-shadow:0 0 8px var(--gold);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(80deg);animation:knobSpin 5s ease-in-out infinite;animation-delay:2.1s"></div></div><div style="font-family:var(--font-mono);font-size:8px;color:var(--gold);margin-top:4px;letter-spacing:0.08em">VOLUME</div></div>
         </div>
-        <div style="background:rgba(0,0,0,0.5);border:1px solid rgba(6,214,160,0.18);border-radius:4px;padding:6px"><div style="display:flex;justify-content:space-around;font-family:var(--font-mono);font-size:8px;color:var(--text-muted);margin-bottom:2px"><span>A</span><span>D</span><span>S</span><span>R</span></div><svg width="100%" height="30" viewBox="0 0 200 30" preserveAspectRatio="none"><polyline points="0,28 30,3 70,14 130,14 200,28" stroke="var(--cyan-bright)" stroke-width="1.5" fill="rgba(6,214,160,0.12)"/></svg></div>
+        <div style="background:rgba(0,0,0,0.5);border:1px solid rgba(228,203,142,0.18);border-radius:4px;padding:6px"><div style="display:flex;justify-content:space-around;font-family:var(--font-mono);font-size:8px;color:var(--text-muted);margin-bottom:2px"><span>A</span><span>D</span><span>S</span><span>R</span></div><svg width="100%" height="30" viewBox="0 0 200 30" preserveAspectRatio="none"><polyline points="0,28 30,3 70,14 130,14 200,28" stroke="var(--cyan-bright)" stroke-width="1.5" fill="rgba(228,203,142,0.12)"/></svg></div>
       </div>
       <div class="card-body">
         <h3>4OSC subtractive synth</h3>
@@ -323,12 +155,12 @@
 
     <!-- Card 3: Faust DSP - effects rack with knobs and bypass switches -->
     <div class="studio-card">
-      <div style="padding:16px;background:linear-gradient(180deg,#0a0418,#14082e);min-height:240px">
+      <div style="padding:16px;background:linear-gradient(180deg,#151515,#232323);min-height:240px">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.18em;color:var(--pink)">FX RACK</span><span style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted)">5 inserts</span></div>
         <div style="display:flex;flex-direction:column;gap:6px">
-          <div style="display:grid;grid-template-columns:auto 1fr auto auto auto;gap:8px;align-items:center;padding:7px 10px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.25);border-radius:6px"><div style="width:8px;height:8px;border-radius:50%;background:var(--purple);box-shadow:0 0 6px var(--purple)"></div><span style="font-family:var(--font-mono);font-size:10px;color:#fff;font-weight:600">SHIMMER VERB</span><div style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5a4a7a,#1a0a2a);border:1.5px solid var(--purple-light);position:relative"><div style="position:absolute;top:50%;left:50%;width:2px;height:8px;background:var(--cyan-bright);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(40deg);border-radius:1px"></div></div><div style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5a4a7a,#1a0a2a);border:1.5px solid var(--purple-light);position:relative"><div style="position:absolute;top:50%;left:50%;width:2px;height:8px;background:var(--cyan-bright);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(-30deg);border-radius:1px"></div></div><div style="width:30px;height:14px;background:linear-gradient(90deg,var(--purple-light),var(--purple));border-radius:8px;position:relative;box-shadow:inset 0 1px 2px rgba(0,0,0,0.4)"><div style="position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 6px var(--purple-light)"></div></div></div>
+          <div style="display:grid;grid-template-columns:auto 1fr auto auto auto;gap:8px;align-items:center;padding:7px 10px;background:rgba(254,103,40,0.08);border:1px solid rgba(254,103,40,0.25);border-radius:6px"><div style="width:8px;height:8px;border-radius:50%;background:var(--purple);box-shadow:0 0 6px var(--purple)"></div><span style="font-family:var(--font-mono);font-size:10px;color:#fff;font-weight:600">SHIMMER VERB</span><div style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5a4a7a,#1a0a2a);border:1.5px solid var(--purple-light);position:relative"><div style="position:absolute;top:50%;left:50%;width:2px;height:8px;background:var(--cyan-bright);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(40deg);border-radius:1px"></div></div><div style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5a4a7a,#1a0a2a);border:1.5px solid var(--purple-light);position:relative"><div style="position:absolute;top:50%;left:50%;width:2px;height:8px;background:var(--cyan-bright);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(-30deg);border-radius:1px"></div></div><div style="width:30px;height:14px;background:linear-gradient(90deg,var(--purple-light),var(--purple));border-radius:8px;position:relative;box-shadow:inset 0 1px 2px rgba(0,0,0,0.4)"><div style="position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 6px var(--purple-light)"></div></div></div>
           <div style="display:grid;grid-template-columns:auto 1fr auto auto auto;gap:8px;align-items:center;padding:7px 10px;background:rgba(247,37,133,0.08);border:1px solid rgba(247,37,133,0.25);border-radius:6px"><div style="width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 6px var(--pink)"></div><span style="font-family:var(--font-mono);font-size:10px;color:#fff;font-weight:600">TAPE WARBLE</span><div style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5a4a7a,#1a0a2a);border:1.5px solid var(--pink);position:relative"><div style="position:absolute;top:50%;left:50%;width:2px;height:8px;background:var(--pink);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(60deg);border-radius:1px"></div></div><div style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5a4a7a,#1a0a2a);border:1.5px solid var(--pink);position:relative"><div style="position:absolute;top:50%;left:50%;width:2px;height:8px;background:var(--pink);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(10deg);border-radius:1px"></div></div><div style="width:30px;height:14px;background:linear-gradient(90deg,var(--pink),var(--pink));border-radius:8px;position:relative;box-shadow:inset 0 1px 2px rgba(0,0,0,0.4)"><div style="position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 6px var(--pink)"></div></div></div>
-          <div style="display:grid;grid-template-columns:auto 1fr auto auto auto;gap:8px;align-items:center;padding:7px 10px;background:rgba(6,214,160,0.08);border:1px solid rgba(6,214,160,0.25);border-radius:6px"><div style="width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px var(--cyan)"></div><span style="font-family:var(--font-mono);font-size:10px;color:#fff;font-weight:600">STEREO WIDENER</span><div style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5a4a7a,#1a0a2a);border:1.5px solid var(--cyan);position:relative"><div style="position:absolute;top:50%;left:50%;width:2px;height:8px;background:var(--cyan-bright);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(90deg);border-radius:1px"></div></div><div style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5a4a7a,#1a0a2a);border:1.5px solid var(--cyan);position:relative"><div style="position:absolute;top:50%;left:50%;width:2px;height:8px;background:var(--cyan-bright);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(-50deg);border-radius:1px"></div></div><div style="width:30px;height:14px;background:linear-gradient(90deg,var(--cyan),var(--cyan));border-radius:8px;position:relative;box-shadow:inset 0 1px 2px rgba(0,0,0,0.4)"><div style="position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 6px var(--cyan)"></div></div></div>
+          <div style="display:grid;grid-template-columns:auto 1fr auto auto auto;gap:8px;align-items:center;padding:7px 10px;background:rgba(228,203,142,0.08);border:1px solid rgba(228,203,142,0.25);border-radius:6px"><div style="width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px var(--cyan)"></div><span style="font-family:var(--font-mono);font-size:10px;color:#fff;font-weight:600">STEREO WIDENER</span><div style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5a4a7a,#1a0a2a);border:1.5px solid var(--cyan);position:relative"><div style="position:absolute;top:50%;left:50%;width:2px;height:8px;background:var(--cyan-bright);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(90deg);border-radius:1px"></div></div><div style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5a4a7a,#1a0a2a);border:1.5px solid var(--cyan);position:relative"><div style="position:absolute;top:50%;left:50%;width:2px;height:8px;background:var(--cyan-bright);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(-50deg);border-radius:1px"></div></div><div style="width:30px;height:14px;background:linear-gradient(90deg,var(--cyan),var(--cyan));border-radius:8px;position:relative;box-shadow:inset 0 1px 2px rgba(0,0,0,0.4)"><div style="position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 6px var(--cyan)"></div></div></div>
           <div style="display:grid;grid-template-columns:auto 1fr auto auto auto;gap:8px;align-items:center;padding:7px 10px;background:rgba(255,214,10,0.06);border:1px solid rgba(255,214,10,0.2);border-radius:6px"><div style="width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px var(--gold)"></div><span style="font-family:var(--font-mono);font-size:10px;color:#fff;font-weight:600">ANALOG WARMTH</span><div style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5a4a7a,#1a0a2a);border:1.5px solid var(--gold);position:relative"><div style="position:absolute;top:50%;left:50%;width:2px;height:8px;background:var(--gold);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(-10deg);border-radius:1px"></div></div><div style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5a4a7a,#1a0a2a);border:1.5px solid var(--gold);position:relative"><div style="position:absolute;top:50%;left:50%;width:2px;height:8px;background:var(--gold);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(70deg);border-radius:1px"></div></div><div style="width:30px;height:14px;background:rgba(255,255,255,0.06);border:1px solid var(--gold);border-radius:8px;position:relative"><div style="position:absolute;top:1px;left:1px;width:12px;height:12px;border-radius:50%;background:#555"></div></div></div>
           <div style="display:grid;grid-template-columns:auto 1fr auto auto auto;gap:8px;align-items:center;padding:7px 10px;background:rgba(76,201,240,0.08);border:1px solid rgba(76,201,240,0.2);border-radius:6px"><div style="width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 6px var(--blue)"></div><span style="font-family:var(--font-mono);font-size:10px;color:#fff;font-weight:600">SPACE ECHO</span><div style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5a4a7a,#1a0a2a);border:1.5px solid var(--blue);position:relative"><div style="position:absolute;top:50%;left:50%;width:2px;height:8px;background:var(--blue);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(120deg);border-radius:1px"></div></div><div style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5a4a7a,#1a0a2a);border:1.5px solid var(--blue);position:relative"><div style="position:absolute;top:50%;left:50%;width:2px;height:8px;background:var(--blue);transform-origin:50% 90%;transform:translate(-50%,-90%) rotate(-80deg);border-radius:1px"></div></div><div style="width:30px;height:14px;background:linear-gradient(90deg,var(--blue),var(--blue));border-radius:8px;position:relative;box-shadow:inset 0 1px 2px rgba(0,0,0,0.4)"><div style="position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 6px var(--blue)"></div></div></div>
         </div>
@@ -341,11 +173,11 @@
 
     <!-- Card 4: Multi-track timeline -->
     <div class="studio-card studio-large">
-      <div style="padding:20px;background:linear-gradient(180deg,#0a0418,#14082e);min-height:240px">
+      <div style="padding:20px;background:linear-gradient(180deg,#151515,#232323);min-height:240px">
         <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.18em;color:var(--cyan);margin-bottom:14px;display:flex;justify-content:space-between"><span>ARRANGEMENT &middot; 92 BPM</span><span>4/4 &middot; D MINOR</span></div>
         <div style="display:flex;flex-direction:column;gap:6px">
-          <div style="display:grid;grid-template-columns:80px 1fr;gap:8px;align-items:center"><div style="font-family:var(--font-mono);font-size:10px;color:var(--purple-light);padding:6px 10px;background:rgba(139,92,246,0.15);border-radius:4px;border-left:3px solid var(--purple)">&#9679; KICK</div><div style="height:28px;background:rgba(0,0,0,0.3);border-radius:4px;display:flex;gap:2px;padding:3px"><div style="flex:1;background:linear-gradient(90deg,var(--purple),var(--purple-deep));border-radius:2px;opacity:0.85"></div><div style="flex:1;background:linear-gradient(90deg,var(--purple),var(--purple-deep));border-radius:2px;opacity:0.85"></div><div style="flex:1;background:linear-gradient(90deg,var(--purple),var(--purple-deep));border-radius:2px;opacity:0.85"></div><div style="flex:1;background:linear-gradient(90deg,var(--purple),var(--purple-deep));border-radius:2px;opacity:0.85"></div></div></div>
-          <div style="display:grid;grid-template-columns:80px 1fr;gap:8px;align-items:center"><div style="font-family:var(--font-mono);font-size:10px;color:var(--cyan);padding:6px 10px;background:rgba(6,214,160,0.15);border-radius:4px;border-left:3px solid var(--cyan)">&#9679; BASS</div><div style="height:28px;background:rgba(0,0,0,0.3);border-radius:4px;padding:3px"><svg width="100%" height="22" viewBox="0 0 200 22" preserveAspectRatio="none"><path d="M0 11 Q 8 3 16 11 T 32 11 T 48 11 T 64 11 T 80 11 T 96 11 T 112 11 T 128 11 T 144 11 T 160 11 T 176 11 T 192 11 T 200 11" stroke="var(--cyan)" stroke-width="1.2" fill="none" opacity="0.9"/></svg></div></div>
+          <div style="display:grid;grid-template-columns:80px 1fr;gap:8px;align-items:center"><div style="font-family:var(--font-mono);font-size:10px;color:var(--purple-light);padding:6px 10px;background:rgba(254,103,40,0.15);border-radius:4px;border-left:3px solid var(--purple)">&#9679; KICK</div><div style="height:28px;background:rgba(0,0,0,0.3);border-radius:4px;display:flex;gap:2px;padding:3px"><div style="flex:1;background:linear-gradient(90deg,var(--purple),var(--purple-deep));border-radius:2px;opacity:0.85"></div><div style="flex:1;background:linear-gradient(90deg,var(--purple),var(--purple-deep));border-radius:2px;opacity:0.85"></div><div style="flex:1;background:linear-gradient(90deg,var(--purple),var(--purple-deep));border-radius:2px;opacity:0.85"></div><div style="flex:1;background:linear-gradient(90deg,var(--purple),var(--purple-deep));border-radius:2px;opacity:0.85"></div></div></div>
+          <div style="display:grid;grid-template-columns:80px 1fr;gap:8px;align-items:center"><div style="font-family:var(--font-mono);font-size:10px;color:var(--cyan);padding:6px 10px;background:rgba(228,203,142,0.15);border-radius:4px;border-left:3px solid var(--cyan)">&#9679; BASS</div><div style="height:28px;background:rgba(0,0,0,0.3);border-radius:4px;padding:3px"><svg width="100%" height="22" viewBox="0 0 200 22" preserveAspectRatio="none"><path d="M0 11 Q 8 3 16 11 T 32 11 T 48 11 T 64 11 T 80 11 T 96 11 T 112 11 T 128 11 T 144 11 T 160 11 T 176 11 T 192 11 T 200 11" stroke="var(--cyan)" stroke-width="1.2" fill="none" opacity="0.9"/></svg></div></div>
           <div style="display:grid;grid-template-columns:80px 1fr;gap:8px;align-items:center"><div style="font-family:var(--font-mono);font-size:10px;color:var(--gold);padding:6px 10px;background:rgba(255,214,10,0.15);border-radius:4px;border-left:3px solid var(--gold)">&#9679; KEYS</div><div style="height:28px;background:rgba(0,0,0,0.3);border-radius:4px;display:grid;grid-template-columns:repeat(16,1fr);gap:1px;padding:3px"><div style="background:var(--gold);border-radius:1px;opacity:0.9"></div><div></div><div style="background:var(--gold);border-radius:1px;opacity:0.9"></div><div></div><div style="background:var(--orange);border-radius:1px;opacity:0.9"></div><div></div><div style="background:var(--gold);border-radius:1px;opacity:0.9"></div><div></div><div style="background:var(--gold);border-radius:1px;opacity:0.9"></div><div></div><div style="background:var(--orange);border-radius:1px;opacity:0.9"></div><div></div><div style="background:var(--gold);border-radius:1px;opacity:0.9"></div><div></div><div style="background:var(--gold);border-radius:1px;opacity:0.9"></div><div></div></div></div>
           <div style="display:grid;grid-template-columns:80px 1fr;gap:8px;align-items:center"><div style="font-family:var(--font-mono);font-size:10px;color:var(--pink);padding:6px 10px;background:rgba(247,37,133,0.15);border-radius:4px;border-left:3px solid var(--pink)">&#9679; PAD</div><div style="height:28px;background:rgba(0,0,0,0.3);border-radius:4px;padding:3px"><div style="height:100%;background:linear-gradient(90deg,transparent,var(--pink) 10%,var(--magenta) 50%,var(--pink) 90%,transparent);border-radius:2px;opacity:0.6"></div></div></div>
           <div style="position:relative;height:2px;background:var(--cyan);margin-left:88px;border-radius:1px;box-shadow:0 0 8px var(--cyan)"></div>
@@ -396,11 +228,11 @@
 <section class="studio-section" id="ai">
   <div class="section-head">
     <div class="section-tag"><i></i> AI assistant</div>
-    <h2 class="section-title">Talk to it. <em>It composes back.</em></h2>
+    <h2 class="section-title">Writing with the assistant</h2>
     <p class="section-sub">Natural language control of tracks, chords, automation. The AI knows music theory, your project state, and what a side-chain bus is.</p>
   </div>
 
-  <div style="max-width:920px;margin:0 auto 60px;background:var(--card);border:1px solid var(--border);border-radius:20px;backdrop-filter:blur(14px);overflow:hidden">
+  <div class="conversation">
     <div class="chat-header">
       <div class="chat-avatar">B</div>
       <div class="chat-meta">
@@ -414,10 +246,7 @@
       <div class="chat-msg user"><div class="msg-bubble">Add Shimmer Verb on the keys, but only after bar 2.</div></div>
       <div class="chat-msg ai"><div class="msg-bubble">Faust Shimmer Verb inserted on Keys. Automation lane drawn: 0 → 35% wet between bar 2 beat 1 and bar 2 beat 3. Rendering preview…</div></div>
     </div>
-    <div class="chat-input">
-      <input type="text" placeholder="Ask Blitz to compose, mix, or automate…">
-      <button class="chat-send">▶</button>
-    </div>
+
   </div>
 
   <div class="ai-features">
@@ -448,85 +277,13 @@
 <section class="studio-section" id="piano">
   <div class="section-head">
     <div class="section-tag"><i></i> Musical typing</div>
-    <h2 class="section-title">A <em>playable keyboard</em>, right in the app.</h2>
-    <p class="section-sub">Press <code style="font-family:var(--font-mono);color:var(--cyan);padding:2px 8px;background:rgba(6,214,160,0.08);border-radius:4px">Ctrl+K</code> — the QWERTY row becomes a Logic-style piano, with pitch bend, mod wheel, and sustain pedal.</p>
+    <h2 class="section-title">Play a few notes</h2>
+    <p class="section-sub">Tap the keys below, or use the letter keys shown while the keyboard is in view. In Blitz, press Ctrl+K for musical typing.</p>
   </div>
 
-  <div style="max-width:1180px;margin:0 auto">
-    <!-- Real piano keyboard mockup -->
-    <div style="padding:32px;background:linear-gradient(180deg,#0a0418,#14082e);border:1px solid var(--border-strong);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.5);margin-bottom:36px">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;font-family:var(--font-mono);font-size:10px;color:var(--text-muted)">
-        <span style="color:var(--cyan);letter-spacing:0.18em">MUSICAL TYPING &middot; C4 &mdash; C6</span>
-        <span>Octave: 4 &middot; Velocity: 100 &middot; Sustain: OFF</span>
-      </div>
-      <!-- Two-octave piano keyboard -->
-      <div style="position:relative;height:140px;background:linear-gradient(180deg,#1a0a2a,#0a0418);border-radius:8px;padding:8px;box-shadow:inset 0 4px 12px rgba(0,0,0,0.6)">
-        <!-- White keys row -->
-        <div style="display:flex;gap:2px;height:100%">
-          <div class="pk-white" style="flex:1;background:linear-gradient(180deg,#f5eeff,#d8d0e8 70%,#b8b0c8);border-radius:0 0 4px 4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.2),inset 0 -8px 8px rgba(139,92,246,0.08);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-mono);font-size:8px;color:#5a4a7a;animation-delay:0s"><span>C4</span></div>
-          <div class="pk-white" style="flex:1;background:linear-gradient(180deg,#f5eeff,#d8d0e8 70%,#b8b0c8);border-radius:0 0 4px 4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.2),inset 0 -8px 8px rgba(139,92,246,0.08);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-mono);font-size:8px;color:#5a4a7a;animation-delay:.3s"><span>D4</span></div>
-          <div class="pk-white" style="flex:1;background:linear-gradient(180deg,#f5eeff,#d8d0e8 70%,#b8b0c8);border-radius:0 0 4px 4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.2),inset 0 -8px 8px rgba(139,92,246,0.08);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-mono);font-size:8px;color:#5a4a7a;animation-delay:.6s"><span>E4</span></div>
-          <div class="pk-white" style="flex:1;background:linear-gradient(180deg,#f5eeff,#d8d0e8 70%,#b8b0c8);border-radius:0 0 4px 4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.2),inset 0 -8px 8px rgba(139,92,246,0.08);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-mono);font-size:8px;color:#5a4a7a;animation-delay:.9s"><span>F4</span></div>
-          <div class="pk-white" style="flex:1;background:linear-gradient(180deg,#f5eeff,#d8d0e8 70%,#b8b0c8);border-radius:0 0 4px 4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.2),inset 0 -8px 8px rgba(139,92,246,0.08);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-mono);font-size:8px;color:#5a4a7a;animation-delay:1.2s"><span>G4</span></div>
-          <div class="pk-white" style="flex:1;background:linear-gradient(180deg,#f5eeff,#d8d0e8 70%,#b8b0c8);border-radius:0 0 4px 4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.2),inset 0 -8px 8px rgba(139,92,246,0.08);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-mono);font-size:8px;color:#5a4a7a;animation-delay:1.5s"><span>A4</span></div>
-          <div class="pk-white" style="flex:1;background:linear-gradient(180deg,#f5eeff,#d8d0e8 70%,#b8b0c8);border-radius:0 0 4px 4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.2),inset 0 -8px 8px rgba(139,92,246,0.08);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-mono);font-size:8px;color:#5a4a7a;animation-delay:1.8s"><span>B4</span></div>
-          <div class="pk-white" style="flex:1;background:linear-gradient(180deg,#f5eeff,#d8d0e8 70%,#b8b0c8);border-radius:0 0 4px 4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.2),inset 0 -8px 8px rgba(139,92,246,0.08);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-mono);font-size:8px;color:#5a4a7a;animation-delay:2.1s"><span>C5</span></div>
-          <div class="pk-white" style="flex:1;background:linear-gradient(180deg,#f5eeff,#d8d0e8 70%,#b8b0c8);border-radius:0 0 4px 4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.2),inset 0 -8px 8px rgba(139,92,246,0.08);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-mono);font-size:8px;color:#5a4a7a;animation-delay:2.4s"><span>D5</span></div>
-          <div class="pk-white" style="flex:1;background:linear-gradient(180deg,#f5eeff,#d8d0e8 70%,#b8b0c8);border-radius:0 0 4px 4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.2),inset 0 -8px 8px rgba(139,92,246,0.08);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-mono);font-size:8px;color:#5a4a7a;animation-delay:2.7s"><span>E5</span></div>
-          <div class="pk-white" style="flex:1;background:linear-gradient(180deg,#f5eeff,#d8d0e8 70%,#b8b0c8);border-radius:0 0 4px 4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.2),inset 0 -8px 8px rgba(139,92,246,0.08);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-mono);font-size:8px;color:#5a4a7a;animation-delay:3s"><span>F5</span></div>
-          <div class="pk-white" style="flex:1;background:linear-gradient(180deg,#f5eeff,#d8d0e8 70%,#b8b0c8);border-radius:0 0 4px 4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.2),inset 0 -8px 8px rgba(139,92,246,0.08);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-mono);font-size:8px;color:#5a4a7a;animation-delay:3.3s"><span>G5</span></div>
-          <div class="pk-white" style="flex:1;background:linear-gradient(180deg,#f5eeff,#d8d0e8 70%,#b8b0c8);border-radius:0 0 4px 4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.2),inset 0 -8px 8px rgba(139,92,246,0.08);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-mono);font-size:8px;color:#5a4a7a;animation-delay:3.6s"><span>A5</span></div>
-          <div class="pk-white" style="flex:1;background:linear-gradient(180deg,#f5eeff,#d8d0e8 70%,#b8b0c8);border-radius:0 0 4px 4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.2),inset 0 -8px 8px rgba(139,92,246,0.08);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-mono);font-size:8px;color:#5a4a7a;animation-delay:3.9s"><span>B5</span></div>
-        </div>
-        <!-- Black keys overlay -->
-        <div style="position:absolute;top:8px;left:8px;right:8px;height:62%;display:flex;pointer-events:none">
-          <div class="pk-black" style="position:absolute;left:5.0%;top:0;width:4.29%;height:100%;background:linear-gradient(180deg,#3a2a52,#1a0a2a 70%,#0a0418);border-radius:0 0 3px 3px;box-shadow:0 4px 8px rgba(0,0,0,0.5),inset 0 -2px 0 rgba(0,0,0,0.4),inset 0 -6px 6px rgba(139,92,246,0.15);animation-delay:.15s"></div>
-          <div class="pk-black" style="position:absolute;left:12.14%;top:0;width:4.29%;height:100%;background:linear-gradient(180deg,#3a2a52,#1a0a2a 70%,#0a0418);border-radius:0 0 3px 3px;box-shadow:0 4px 8px rgba(0,0,0,0.5),inset 0 -2px 0 rgba(0,0,0,0.4),inset 0 -6px 6px rgba(139,92,246,0.15);animation-delay:.45s"></div>
-          <div class="pk-black" style="position:absolute;left:26.43%;top:0;width:4.29%;height:100%;background:linear-gradient(180deg,#3a2a52,#1a0a2a 70%,#0a0418);border-radius:0 0 3px 3px;box-shadow:0 4px 8px rgba(0,0,0,0.5),inset 0 -2px 0 rgba(0,0,0,0.4),inset 0 -6px 6px rgba(139,92,246,0.15);animation-delay:1.05s"></div>
-          <div class="pk-black" style="position:absolute;left:33.57%;top:0;width:4.29%;height:100%;background:linear-gradient(180deg,#3a2a52,#1a0a2a 70%,#0a0418);border-radius:0 0 3px 3px;box-shadow:0 4px 8px rgba(0,0,0,0.5),inset 0 -2px 0 rgba(0,0,0,0.4),inset 0 -6px 6px rgba(139,92,246,0.15);animation-delay:1.35s"></div>
-          <div class="pk-black" style="position:absolute;left:40.71%;top:0;width:4.29%;height:100%;background:linear-gradient(180deg,#3a2a52,#1a0a2a 70%,#0a0418);border-radius:0 0 3px 3px;box-shadow:0 4px 8px rgba(0,0,0,0.5),inset 0 -2px 0 rgba(0,0,0,0.4),inset 0 -6px 6px rgba(139,92,246,0.15);animation-delay:1.65s"></div>
-          <div class="pk-black" style="position:absolute;left:55.0%;top:0;width:4.29%;height:100%;background:linear-gradient(180deg,#3a2a52,#1a0a2a 70%,#0a0418);border-radius:0 0 3px 3px;box-shadow:0 4px 8px rgba(0,0,0,0.5),inset 0 -2px 0 rgba(0,0,0,0.4),inset 0 -6px 6px rgba(139,92,246,0.15);animation-delay:2.55s"></div>
-          <div class="pk-black" style="position:absolute;left:62.14%;top:0;width:4.29%;height:100%;background:linear-gradient(180deg,#3a2a52,#1a0a2a 70%,#0a0418);border-radius:0 0 3px 3px;box-shadow:0 4px 8px rgba(0,0,0,0.5),inset 0 -2px 0 rgba(0,0,0,0.4),inset 0 -6px 6px rgba(139,92,246,0.15);animation-delay:2.85s"></div>
-          <div class="pk-black" style="position:absolute;left:76.43%;top:0;width:4.29%;height:100%;background:linear-gradient(180deg,#3a2a52,#1a0a2a 70%,#0a0418);border-radius:0 0 3px 3px;box-shadow:0 4px 8px rgba(0,0,0,0.5),inset 0 -2px 0 rgba(0,0,0,0.4),inset 0 -6px 6px rgba(139,92,246,0.15);animation-delay:3.45s"></div>
-          <div class="pk-black" style="position:absolute;left:83.57%;top:0;width:4.29%;height:100%;background:linear-gradient(180deg,#3a2a52,#1a0a2a 70%,#0a0418);border-radius:0 0 3px 3px;box-shadow:0 4px 8px rgba(0,0,0,0.5),inset 0 -2px 0 rgba(0,0,0,0.4),inset 0 -6px 6px rgba(139,92,246,0.15);animation-delay:3.75s"></div>
-          <div class="pk-black" style="position:absolute;left:90.71%;top:0;width:4.29%;height:100%;background:linear-gradient(180deg,#3a2a52,#1a0a2a 70%,#0a0418);border-radius:0 0 3px 3px;box-shadow:0 4px 8px rgba(0,0,0,0.5),inset 0 -2px 0 rgba(0,0,0,0.4),inset 0 -6px 6px rgba(139,92,246,0.15);animation-delay:4.05s"></div>
-        </div>
-      </div>
-      <div style="display:flex;justify-content:center;gap:24px;margin-top:16px;font-family:var(--font-mono);font-size:10px;color:var(--text-muted)">
-        <span><span style="color:var(--cyan)">&#9837; &#9839;</span> press QWERTY row</span>
-        <span><span style="color:var(--purple-light)">1 / 2</span> pitch bend</span>
-        <span><span style="color:var(--gold)">3-8</span> mod wheel</span>
-        <span><span style="color:var(--pink)">Tab</span> sustain</span>
-      </div>
-    </div>
-
-    <div style="padding:32px;background:var(--card);border:1px solid var(--border);border-radius:20px;backdrop-filter:blur(14px)">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px">
-        <div>
-          <div style="font-family:var(--font-tech);font-size:11px;letter-spacing:0.22em;color:var(--cyan);text-transform:uppercase;margin-bottom:18px">Key bindings</div>
-          <table style="width:100%;font-family:var(--font-mono);font-size:13px;color:var(--text-dim);border-collapse:collapse">
-            <tr><td style="padding:8px 0;color:var(--cyan)">A S D F G H J K L ;</td><td>White keys (C&ndash;E)</td></tr>
-            <tr><td style="padding:8px 0;color:var(--cyan)">W E T Y U O P</td><td>Black keys</td></tr>
-            <tr><td style="padding:8px 0;color:var(--cyan)">Z / X</td><td>Octave &minus; / +</td></tr>
-            <tr><td style="padding:8px 0;color:var(--cyan)">C / V</td><td>Velocity &minus; / +</td></tr>
-            <tr><td style="padding:8px 0;color:var(--cyan)">1 / 2</td><td>Pitch bend down / up</td></tr>
-            <tr><td style="padding:8px 0;color:var(--cyan)">3 &ndash; 8</td><td>Mod wheel</td></tr>
-            <tr><td style="padding:8px 0;color:var(--cyan)">Tab</td><td>Sustain pedal</td></tr>
-          </table>
-        </div>
-        <div>
-          <div style="font-family:var(--font-tech);font-size:11px;letter-spacing:0.22em;color:var(--cyan);text-transform:uppercase;margin-bottom:18px">Piano roll features</div>
-          <ul style="list-style:none;color:var(--text-dim);font-size:14px;line-height:2.1">
-            <li>&#9670; Pencil tool for drawing notes</li>
-            <li>&#9670; Keyboard-driven slide preview</li>
-            <li>&#9670; Velocity lane below notes</li>
-            <li>&#9670; Quantize &middot; swing &middot; humanize</li>
-            <li>&#9670; Per-note pitch automation</li>
-            <li>&#9670; Drag &amp; drop SoundFont presets</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+  <div class="instrument" dir="ltr">
+    <div class="key-label"><span>BLITZ / 01</span><output id="note">C4 – C6</output></div>
+    <div class="keybed"></div>
   </div>
 </section>
 
@@ -534,14 +291,14 @@
 <section class="studio-section" id="specs">
   <div class="section-head">
     <div class="section-tag"><i></i> Specifications</div>
-    <h2 class="section-title">Built on <em>professional</em> foundations.</h2>
+    <h2 class="section-title">Under the hood</h2>
     <p class="section-sub">Engine, formats, hardware paths — chosen for reliability, not marketing.</p>
   </div>
 
-  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
-    <div style="padding:28px;background:var(--card);border:1px solid var(--border);border-radius:18px;backdrop-filter:blur(14px)">
+  <div>
+    <div>
       <div class="spec-cat">Engine</div>
-      <ul style="list-style:none;color:var(--text-dim);font-size:13.5px;line-height:1.95;font-family:var(--font-mono)">
+      <ul>
         <li>· JUCE 7</li>
         <li>· Tracktion Engine</li>
         <li>· 32-bit float audio</li>
@@ -549,9 +306,9 @@
         <li>· Lock-free audio thread</li>
       </ul>
     </div>
-    <div style="padding:28px;background:var(--card);border:1px solid var(--border);border-radius:18px;backdrop-filter:blur(14px)">
+    <div>
       <div class="spec-cat">Formats</div>
-      <ul style="list-style:none;color:var(--text-dim);font-size:13.5px;line-height:1.95;font-family:var(--font-mono)">
+      <ul>
         <li>· VST3 / CLAP plugins</li>
         <li>· SoundFont 2 (SF2)</li>
         <li>· MIDI 2.0</li>
@@ -559,9 +316,9 @@
         <li>· Faust DSP source</li>
       </ul>
     </div>
-    <div style="padding:28px;background:var(--card);border:1px solid var(--border);border-radius:18px;backdrop-filter:blur(14px)">
+    <div>
       <div class="spec-cat">Audio I/O</div>
-      <ul style="list-style:none;color:var(--text-dim);font-size:13.5px;line-height:1.95;font-family:var(--font-mono)">
+      <ul>
         <li>· ASIO (Windows)</li>
         <li>· CoreAudio (macOS)</li>
         <li>· ALSA / JACK (Linux)</li>
@@ -569,9 +326,9 @@
         <li>· 64 / 128 / 256 buffer</li>
       </ul>
     </div>
-    <div style="padding:28px;background:var(--card);border:1px solid var(--border);border-radius:18px;backdrop-filter:blur(14px)">
+    <div>
       <div class="spec-cat">AI runtime</div>
-      <ul style="list-style:none;color:var(--text-dim);font-size:13.5px;line-height:1.95;font-family:var(--font-mono)">
+      <ul>
         <li>· llama.cpp (local)</li>
         <li>· Anthropic Messages</li>
         <li>· OpenAI compatible</li>
@@ -582,76 +339,20 @@
   </div>
 </section>
 
-<!-- Download -->
-<section class="dl-section" id="download">
-  <div class="dl-card">
-    <div class="dl-bg"></div>
-    <div class="dl-content">
-      <div class="dl-tag">Blitz DAW v1.0 · Studio Edition</div>
-      <h2 class="dl-title">Get Blitz. <em>Start composing.</em></h2>
-      <p class="dl-sub">A native DAW with a composer-AI inside, 261 instruments, a programmable synth, Faust effects, and zero subscription. $150 once — yours forever. 38 MB.</p>
-      <div class="dl-row">
-        <a href="pricing.html?p=blitz" class="dl-platform">
-          <div class="dl-platform-ico">$</div>
-          <div class="dl-platform-name">Buy Blitz — $150</div>
-          <div class="dl-platform-meta">one-time · lifetime v1.x updates</div>
-        </a>
-        <a href="download.html?p=blitz" class="dl-platform">
-          <div class="dl-platform-ico">⬇</div>
-          <div class="dl-platform-name">Already bought?</div>
-          <div class="dl-platform-meta">enter key · Win / macOS / Linux</div>
-        </a>
-      </div>
-      <div class="dl-trust">
-        <span>● One-time purchase</span>
-        <span>● No telemetry</span>
-        <span>● No subscription</span>
-        <span>● 30-day refund</span>
-      </div>
-    </div>
+<section class="purchase" id="download">
+  <h2>Blitz DAW Pro</h2>
+  <div class="calls">
+    <a href="pricing.html?p=blitz" class="action">Blitz DAW · $150 ↗</a>
+    <a href="download.html?p=blitz" class="secondary">Download with a license ↓</a>
+  </div>
+  <div class="resources">
+    <a href="https://github.com/Blitzball996/AIDAW#readme" data-resource="docs">Documentation ↗</a>
+    <a href="https://github.com/Blitzball996/AIDAW/releases" data-resource="releases">Releases ↗</a>
   </div>
 </section>
-
-<!-- Footer -->
-<footer class="foot">
-  <div class="foot-grid">
-    <div class="foot-brand">
-      <div class="logo-row">
-        <img src="logo.png" alt="Blitzball Labs">
-        <span class="brand-text">Blitzball<em>Labs</em></span>
-      </div>
-      <p>Native AI tools for creators and engineers. Built in C++ with care, released under MIT, run on your machine.</p>
-      <div class="badges">
-        <span>C++17</span><span>JUCE</span><span>MIT</span><span>v1.0</span>
-      </div>
-    </div>
-    <div class="foot-col">
-      <h6>Product</h6>
-      <a href="blitz.html">Blitz DAW</a>
-      <a href="closecrab.html">CloseCrab</a>
-      <a href="gateway.html">blitz.mom API</a>
-      <a href="index.html">Overview</a>
-    </div>
-    <div class="foot-col">
-      <h6>Resources</h6>
-      <a href="https://github.com/Blitzball996/AIDAW#readme">Documentation</a>
-      <a href="https://github.com/Blitzball996/AIDAW">GitHub</a>
-      <a href="https://github.com/Blitzball996/AIDAW/releases">Release notes</a>
-    </div>
-    <div class="foot-col">
-      <h6>Company</h6>
-      <a href="index.html#manifesto">Manifesto</a>
-      <a href="mailto:929115409@qq.com">Contact</a>
-      <a href="terms.html">Terms of Service</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="refund.html">Refund Policy</a>
-    </div>
-  </div>
-  <div class="foot-bot">
-    <div>© 2026 Blitzball Labs (北京市闪电球娱乐有限公司) · Native AI · made with care</div>
-    <div class="runes">◆ ◇ ◈ ◉ ◊ ◌</div>
-  </div>
-</footer>
+</main>
+<footer class="site-footer"></footer>
+<script src="assets/js/site.js"></script>
 
 <script src="assets/js/blitz.js"></script>
 <script src="assets/js/video.js" defer></script>

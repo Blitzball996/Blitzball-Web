@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>重置密码 / Reset Password — Blitzball Labs</title>
 <link rel="icon" href="logo.png" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/index.css">
 <style>
   .auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 20px 40px;position:relative;z-index:5}
   .auth-card{width:100%;max-width:420px;background:var(--card,rgba(18,8,42,.72));border:1px solid var(--border-strong,rgba(139,92,246,.36));border-radius:20px;padding:38px 32px;backdrop-filter:blur(16px)}
@@ -25,11 +23,11 @@
   .brand-link em{font-style:normal;color:var(--purple-light,#a78bfa)}
   .lang-tog{position:fixed;top:18px;right:24px;z-index:10;font-family:var(--font-mono,monospace);font-size:12px;background:var(--card,rgba(18,8,42,.7));border:1px solid var(--border-strong);color:var(--text);border-radius:100px;padding:7px 14px;cursor:pointer}
 </style>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pages.css">
 </head>
-<body>
-<div class="bg-aurora"><i class="au au1"></i><i class="au au2"></i><i class="au au3"></i></div>
-<div class="bg-grid"></div><div class="bg-noise"></div>
-<a href="index.html" class="brand-link">Blitzball<em>Labs</em></a>
+<body class="identity">
+<a href="index.html" class="brand-link">Blitzball Labs</a>
 <button class="lang-tog" id="langTog">EN</button>
 
 <div class="auth-wrap">
@@ -37,15 +35,15 @@
     <h1 id="title">重置密码</h1>
     <div class="sub" id="subtitle"></div>
     <div id="email-field">
-      <label id="l-email">邮箱</label>
+      <label id="l-email" for="f-email">邮箱</label>
       <input id="f-email" type="email" autocomplete="email">
     </div>
     <div id="pass-field" style="display:none">
-      <label id="l-pass">新密码（至少 8 位）</label>
+      <label id="l-pass" for="f-pass">新密码（至少 8 位）</label>
       <input id="f-pass" type="password" autocomplete="new-password">
     </div>
     <button class="auth-btn" id="submit">发送重置链接</button>
-    <div class="msg" id="msg"></div>
+    <div class="msg" id="msg" role="status"></div>
     <div class="auth-foot"><a href="login.html" id="back">← 返回登录</a></div>
     <div style="text-align:center;margin-top:18px;font-size:11.5px;color:var(--text-muted);font-family:var(--font-mono,monospace);line-height:1.7">
       <a href="terms.html" style="color:var(--text-muted)">Terms</a> ·

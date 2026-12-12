@@ -1,24 +1,17 @@
 {
+  "title": "BlitzCode Mobile — 手机遥控 | Blitzball Labs",
   "nodes": [
     {
       "sel": ".rm-eyebrow-txt",
-      "text": "CloseCrab · Mobile Remote"
+      "text": "BlitzCode · 手机遥控"
     },
     {
       "sel": ".rm-h1",
-      "text": "<html>Your AI coder, <em>in your pocket.</em>"
+      "text": "把终端带在身边"
     },
     {
       "sel": ".rm-hero-sub",
-      "text": "Step away from the desk without stopping the work. <strong>CloseCrab Mobile</strong> drives your already-running CloseCrab from any phone — full touch terminal, live thinking bar, and a team leaderboard — over <strong>Tailscale, ZeroTier or Cloudflare Tunnel</strong>. Your code never leaves your machine."
-    },
-    {
-      "sel": ".rm-cta-get span:last-child",
-      "text": "Get CloseCrab"
-    },
-    {
-      "sel": ".rm-cta-how span:last-child",
-      "text": "See how it works"
+      "text": "从手机连接运行在电脑上的 BlitzCode。用触控终端继续工作，查看运行进度和团队排行榜。"
     },
     {
       "sel": ".rm-trust-1",
@@ -38,19 +31,19 @@
     },
     {
       "sel": ".rm-mk-connected",
-      "text": "● Connected"
+      "text": "已连接"
     },
     {
       "sel": ".rm-mk-dash",
-      "text": "Dashboard"
+      "text": "面板"
     },
     {
       "sel": ".rm-mk-session",
-      "text": "Session"
+      "text": "会话"
     },
     {
       "sel": ".rm-mk-team",
-      "text": "Team"
+      "text": "团队"
     },
     {
       "sel": ".rm-mk-cmd",
@@ -82,103 +75,103 @@
     },
     {
       "sel": ".rm-mk-think",
-      "text": "Thinking…"
+      "text": "思考中"
     },
     {
       "sel": ".rm-mk-yes",
-      "text": "Yes"
+      "text": "确认"
     },
     {
       "sel": ".rm-mk-input",
-      "text": "Type here…"
+      "text": "输入命令"
     },
     {
       "sel": ".rm-f1-h",
-      "text": "Touch terminal"
+      "text": "触控终端"
     },
     {
       "sel": ".rm-f1-p",
-      "text": "A real PTY, finger-friendly. Swipe to scroll, a quick-key bar for ^C / Tab / Esc, and a mobile input box — the full CloseCrab session, not a cut-down view."
+      "text": "滑动查看输出，使用快捷键和手机输入框操作完整会话。"
     },
     {
       "sel": ".rm-f2-h",
-      "text": "Live thinking bar"
+      "text": "实时进度"
     },
     {
       "sel": ".rm-f2-p",
-      "text": "Instead of stacks of \"Waiting for response…\", one calm wave animation shows when CloseCrab is reasoning or running a tool — readable at a glance on a phone."
+      "text": "随时查看模型思考和执行工具的状态。"
     },
     {
       "sel": ".rm-f3-h",
-      "text": "Team leaderboard"
+      "text": "团队排行"
     },
     {
       "sel": ".rm-f3-p",
-      "text": "Team Mode scores, local to your machine and on a cross-host global board. See who's online across the squad in real time."
+      "text": "查看团队成员的得分与在线状态。"
     },
     {
       "sel": ".rm-f4-h",
-      "text": "9 boot mini-games"
+      "text": "启动小游戏"
     },
     {
       "sel": ".rm-f4-p",
-      "text": "While CloseCrab spins up, a random mini-game loads — Snake, Tetris, Pinball, Tank, and more. The wait becomes a break."
+      "text": "加载时可体验九种小游戏。"
     },
     {
       "sel": ".rm-f5-h",
-      "text": "Survives backgrounding"
+      "text": "恢复连接"
     },
     {
       "sel": ".rm-f5-p",
-      "text": "Auto-reconnect handles iOS Safari putting the tab to sleep. Switch apps, come back, your session is right there."
+      "text": "手机浏览器返回前台后自动重连。"
     },
     {
       "sel": ".rm-f6-h",
-      "text": "Remote control"
+      "text": "管理进程"
     },
     {
       "sel": ".rm-f6-p",
-      "text": "Start, stop, or kill the backend process from your phone. Check status, launch a fresh session, all without touching the PC."
+      "text": "用手机管理电脑上的后台进程。"
     },
     {
       "sel": ".rm-how-kicker",
-      "text": "▌ How it works"
+      "text": "操作指南"
     },
     {
       "sel": ".rm-how-h",
-      "text": "<html>Three minutes from <em>desk to pocket.</em>"
+      "text": "从电脑切换到手机"
     },
     {
       "sel": ".rm-how-p",
-      "text": "CloseCrab Mobile is a tiny local service that bridges your phone to the CloseCrab already running on your PC."
+      "text": "BlitzCode Mobile 通过本地服务连接手机和电脑上的终端会话。"
     },
     {
       "sel": ".rm-s1",
-      "text": "<html><b>Activate CloseCrab on your PC.</b> The desktop app stores your license — Mobile Remote reuses it, so there's no second login on your phone."
+      "text": "<b>在电脑上激活 BlitzCode。</b> 手机遥控沿用这台设备的授权。"
     },
     {
       "sel": ".rm-s2",
-      "text": "<html><b>Run <code>closecrab-web</code>.</b> It verifies this machine's license, then prints a token-protected URL and a Cloudflare tunnel link."
+      "text": "<b>运行 <code>closecrab-web</code>。</b> 验证授权后，终端会显示访问地址。"
     },
     {
       "sel": ".rm-s3",
-      "text": "<html><b>Open the link on your phone.</b> Tap \"New Session\" and you're driving CloseCrab — over your private mesh network or the tunnel."
+      "text": "<b>用手机打开链接。</b> 选择「新建会话」即可操作。"
     },
     {
       "sel": ".rm-acc-kicker",
-      "text": "▌ Remote access"
+      "text": "连接方式"
     },
     {
       "sel": ".rm-acc-h",
-      "text": "<html>Three ways to <em>reach home.</em>"
+      "text": "选择连接方式"
     },
     {
       "sel": ".rm-acc-p",
-      "text": "Pick whichever fits your network. All keep traffic private — nothing routes through our servers."
+      "text": "根据电脑和手机的网络环境选择适合的服务。"
     },
     {
       "sel": ".rm-acc-rec",
-      "text": "Recommended"
+      "text": "推荐"
     },
     {
       "sel": ".rm-m1-h",
@@ -186,7 +179,7 @@
     },
     {
       "sel": ".rm-m1-p",
-      "text": "Install on both PC and phone, sign in with the same account. Your devices get a private mesh IP — no port forwarding."
+      "text": "电脑和手机安装 Tailscale 并用同一账号登录。"
     },
     {
       "sel": ".rm-m1-c",
@@ -198,7 +191,7 @@
     },
     {
       "sel": ".rm-m2-p",
-      "text": "Friendlier inside China. Join both devices to the same network, then reach the PC on its ZeroTier address."
+      "text": "让两台设备加入同一个 ZeroTier 网络。"
     },
     {
       "sel": ".rm-m2-c",
@@ -210,7 +203,7 @@
     },
     {
       "sel": ".rm-m3-p",
-      "text": "Built in. CloseCrab opens a cloudflared tunnel on launch and prints a public URL — open it on any device, no VPN."
+      "text": "使用程序启动时显示的 Cloudflare 隧道链接。"
     },
     {
       "sel": ".rm-m3-c",
@@ -218,43 +211,43 @@
     },
     {
       "sel": ".rm-sec-h",
-      "text": "🔒 Built to fail closed"
+      "text": "远程访问管理"
     },
     {
       "sel": ".rm-sec-1",
-      "text": "<html><b>License-bound.</b> Mobile Remote only starts on a machine with an active CloseCrab license and remote enabled — verified on every launch."
+      "text": "启用手机遥控需有效的 BlitzCode 授权。"
     },
     {
       "sel": ".rm-sec-2",
-      "text": "<html><b>Token-gated.</b> Every session needs a token. No token, no shell — there is no anonymous mode by default."
+      "text": "每次会话需要访问令牌。"
     },
     {
       "sel": ".rm-sec-3",
-      "text": "<html><b>Owner kill-switch.</b> Turn remote access off for any device from your account page; the next launch is refused."
+      "text": "可在账号页关闭指定设备的遥控权限。"
     },
     {
       "sel": ".rm-sec-4",
-      "text": "<html><b>Local-first.</b> The bridge runs on your PC. Code, keys, and model never touch a third-party server."
+      "text": "桥接程序运行在你的电脑上。"
     },
     {
       "sel": ".rm-cta-eyebrow",
-      "text": "CloseCrab Mobile Remote"
+      "text": "BlitzCode Mobile"
     },
     {
       "sel": ".rm-cta-h",
-      "text": "<html>Already have CloseCrab? <em>You already have this.</em>"
+      "text": "已购买 BlitzCode？"
     },
     {
       "sel": ".rm-cta-p",
-      "text": "<html>Mobile Remote ships with CloseCrab-Unified. Activate, run <code>closecrab-web</code>, and scan the link. No extra purchase."
+      "text": "你的授权已包含手机遥控，激活后即可使用。"
     },
     {
       "sel": ".rm-cta-dl",
-      "text": "⬇ Get CloseCrab"
+      "text": "获取 BlitzCode"
     },
     {
       "sel": ".rm-cta-acc",
-      "text": "Manage remote access"
+      "text": "管理遥控权限"
     },
     {
       "sel": ".rm-fb-tag",
@@ -279,6 +272,14 @@
     {
       "sel": ".rm-foot-2",
       "text": "MIT licensed · no telemetry · your machine, your rules"
+    },
+    {
+      "sel": ".rm-cta-get",
+      "text": "获取 BlitzCode"
+    },
+    {
+      "sel": ".rm-cta-how",
+      "text": "查看使用方法"
     }
   ]
 }

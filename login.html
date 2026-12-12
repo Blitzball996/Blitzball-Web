@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>登录 / Login — Blitzball Labs</title>
 <link rel="icon" href="logo.png" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/index.css">
 <script src="https://static.geetest.com/v4/gt4.js"></script>
 <style>
   .auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 20px 40px;position:relative;z-index:5}
@@ -31,11 +29,11 @@
   .brand-link{position:fixed;top:18px;left:24px;z-index:10;font-family:'Sora';font-weight:800;color:var(--text);text-decoration:none}
   .brand-link em{font-style:normal;color:var(--purple-light,#a78bfa)}
 </style>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pages.css">
 </head>
-<body>
-<div class="bg-aurora"><i class="au au1"></i><i class="au au2"></i><i class="au au3"></i></div>
-<div class="bg-grid"></div><div class="bg-noise"></div>
-<a href="index.html" class="brand-link">Blitzball<em>Labs</em></a>
+<body class="identity">
+<a href="index.html" class="brand-link">Blitzball Labs</a>
 <button class="lang-tog" id="langTog">EN</button>
 
 <div class="auth-wrap">
@@ -44,20 +42,20 @@
     <div class="sub" id="subtitle">登录查看你购买的序列号</div>
 
     <div id="name-field" style="display:none">
-      <label id="l-name">昵称（可选）</label>
+      <label id="l-name" for="f-name">昵称（可选）</label>
       <input id="f-name" autocomplete="name">
     </div>
-    <label id="l-email">邮箱</label>
+    <label id="l-email" for="f-email">邮箱</label>
     <input id="f-email" type="email" autocomplete="email">
-    <label id="l-pass">密码</label>
+    <label id="l-pass" for="f-pass">密码</label>
     <input id="f-pass" type="password" autocomplete="current-password">
 
     <button class="auth-btn" id="submit">登录</button>
-    <div class="msg" id="msg"></div>
+    <div class="msg" id="msg" role="status"></div>
 
     <div class="auth-foot">
-      <span id="toggle-q">还没有账号？</span> <a id="toggle">注册</a><br>
-      <a id="forgot" style="font-size:12px">忘记密码？</a>
+      <span id="toggle-q">还没有账号？</span> <button type="button" id="toggle">注册</button><br>
+      <a href="reset.html" id="forgot" style="font-size:12px">忘记密码？</a>
     </div>
     <div style="text-align:center;margin-top:18px;font-size:11.5px;color:var(--text-muted);font-family:var(--font-mono,monospace);line-height:1.7">
       <a href="terms.html" style="color:var(--text-muted)">Terms</a> ·
@@ -103,7 +101,6 @@
   }
   $('langTog').onclick=function(){lang=lang==='zh'?'en':'zh';localStorage.setItem('bb_lang',lang);render();};
   $('toggle').onclick=function(){mode=mode==='login'?'register':'login';$('msg').className='msg';render();};
-  $('forgot').onclick=function(){location.href='reset.html';};
 
   // ---- GeeTest captcha (only if backend has it configured) ----
   var capObj=null, capEnabled=false;

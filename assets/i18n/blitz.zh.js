@@ -1,39 +1,156 @@
 window.__i18n_receive({
   "title": "Blitz DAW — AI 原生数字音频工作站 | Blitzball Labs",
   "nodes": [
-    { "sel": ".brand-product", "text": "DAW" },
-    { "sel": ".nav-links li a", "text": ["概览", "工作室", "合成器", "效果架", "AI 引擎", "规格"] },
-    { "sel": ".nav-cta span:last-child", "text": "下载 v0.7" },
-    { "sel": ".hero-eyebrow span:last-child", "text": "工作室版 · v0.7.0 · 构建 2026.05" },
-    { "sel": ".hero-title .line-1", "text": "<em>创作</em> <span class=\"amp\">凭</span> 意图。" },
-    { "sel": ".hero-title .line-2", "text": "<em>混音</em> <span class=\"amp\">凭</span> 精准。" },
-    { "sel": ".hero-title .line-3", "text": "<em>交付</em> <span class=\"amp\">用</span> Blitz。" },
-    { "sel": ".hero-sub", "text": "一款基于 JUCE + Tracktion Engine 打造的工作室级 <strong>AI 原生 DAW</strong>。<br>261 个 GM 音色 · 4OSC 减法合成器 · Faust DSP 链 · VST3/CLAP 宿主。<br><em>自然语言作曲、端侧智能、实时性能。</em>" },
-    { "sel": ".btn-primary .btn-text span:last-child", "text": "下载工作室版" },
-    { "sel": ".btn-primary .btn-meta", "text": "Windows · 64 位 · 42MB" },
-    { "sel": ".btn-secondary span:first-child", "text": "查看源码" },
-    { "sel": ".section-tag", "text": ["概览", "工作室", "4OSC 合成器", "FAUST DSP 架", "AI 引擎", "深入底层"] },
-    { "sel": ".section-title", "text": ["声音背后<em>的数字。</em>", "硬件般<em>的质感。</em><br>乐器般<em>的手感。</em>", "四个振荡器，<em>无限音色。</em>", "如<em>模拟般</em>呼吸的效果。", "真正<em>懂音乐</em>的助手。", "听得见<em>的工程。</em>"] },
-    { "sel": ".section-sub", "text": ["你制作的每一首作品，都由一颗精心打造的 C++ 音频内核驱动。这些不是营销话术 — 而是真实的基准数据。", "每一块面板、每一个旋钮、每一支推子 — 都仿照启发我们的录音棚调音台建模。这不是一张功能清单，而是一种你能沉浸其中的工作流。", "一款仿照经典机型打造的减法合成引擎。锯齿、方波、三角、正弦、噪声 — 横跨四个声部，配备完整 ADSR 包络、双滤波器、LFO 调制，以及 26 个手工调校的出厂预设。", "手写的 Faust DSP 链，编译为原生 C++ 并经 SIMD 加速。每一块踏板都为信号增温、塑形、上色，没有相位失真或混叠。", "不是把聊天机器人硬塞进 DAW，而是一位懂得和弦理论、自动化、混音的制作伙伴 — 通过本地 LLM 或你喜欢的服务商在你的机器上运行。", "工作室级规格、透明的基准测试、毫无水分的数字。"] },
-    { "sel": ".stat-label", "text": ["GM 音色", "音频延迟", "合成器预设", "Faust 效果", "VST3 / CLAP", "多轨", "采样率", "本地 AI"] },
-    { "sel": ".stat-desc", "text": ["SoundFont 2 · 钢琴、弦乐、铜管、鼓组", "ASIO + 无锁环形缓冲", "4OSC 出厂音色库 · 精选", "Shimmer · Tape · Width · Warmth · Echo", "自动扫描，采样级精确", "音频 + MIDI，无轨道上限", "最高 192kHz / 32 位浮点", "端侧运行，数据永不外流"] },
-    { "sel": ".studio-card .card-body h3", "text": ["MIDI 如同雕塑黏土", "采样级精确的时间线", "看见每一段频率", "瞬间调用 261 个音色"] },
-    { "sel": ".studio-card .card-body p", "text": ["铅笔工具、键盘滑动预览、力度热力图与 AI 自动量化。勾勒一段旋律构思，再让助手在你项目的调性中建议和声变化。", "32 位浮点音频引擎，支持非破坏性编辑、淡变曲线，以及基于 Tracktion 纯净算法的弹性时间拉伸。", "逐轨与主总线上的实时 FFT 频谱分析仪。在 250Hz 的浑浊毁掉你的混音之前就抓住它。", "完整 GM SoundFont 2 音色库，启动时在 200 毫秒内完成索引。筛选、用打字键盘试听、拖入轨道。"] },
-    { "sel": ".preset-bank-title", "text": "出厂预设 · 26 种音色" },
-    { "sel": ".ai-feat h4", "text": ["懂乐理", "本地或云端", "深度集成 DAW", "你的作品归你所有"] },
-    { "sel": ".ai-feat p", "text": ["了解你项目的调性、音阶与速度。建议和声合理的声部编排与调式互换。", "通过 llama.cpp 在你的 GPU 上运行 GGUF 模型，或接入 Claude/OpenAI。一行配置即可切换。", "AI 不只是说说 — 它会实时创建轨道、绘制自动化、加载乐器、施加效果。", "无遥测、无云端上传。未发行的电影配乐永不离开你的录音棚硬盘。"] },
-    { "sel": ".chat-name", "text": "Blitz 助手" },
-    { "sel": ".chat-status", "text": "<span class=\"chat-dot\"></span>活跃 · 本地模型 · 7B" },
-    { "sel": ".spec-cat", "text": ["音频引擎", "合成", "插件与 MIDI", "AI 与智能"] },
-    { "sel": ".dl-tag", "text": "v0.7.0 · 工作室版" },
-    { "sel": ".dl-title", "text": "准备好<em>接入了吗？</em>" },
-    { "sel": ".dl-sub", "text": "42MB 安装包。零订阅。免费且基于 MIT 许可。带上你的 VST、MIDI 键盘，一分钟内开始制作。" },
-    { "sel": ".dl-platform-name", "text": ["Windows 10 / 11", "macOS 13+", "Linux"] },
-    { "sel": ".dl-platform-meta", "text": ["x64 · 安装包 · 42MB", "通用版 · DMG · 48MB", "AppImage · 46MB"] },
-    { "sel": ".dl-trust span", "text": ["SHA-256 签名", "GitHub 开源", "无遥测", "MIT 许可"] },
-    { "sel": ".foot-brand p", "text": "为创作者打造的原生、本地优先 AI 软件。以 C++ 与匠心构建。" },
-    { "sel": ".foot-col h6", "text": ["Blitz DAW", "资源", "公司"] },
-    { "sel": ".foot-bot div:first-child", "text": "© 2026 Blitzball Labs · 以 C++ 匠心打造。" },
-    { "sel": ".runes", "text": "匠心 · 原生 · 本地 · 开源" }
+    {
+      "sel": ".intro .overline",
+      "text": "数字音频工作站"
+    },
+    {
+      "sel": ".intro p",
+      "text": "从第一段旋律到最终混音，261 种乐器、VST3 和 CLAP 插件都能直接上轨。还可以请 AI 为你的旋律编配和声。"
+    },
+    {
+      "sel": ".intro .action",
+      "text": "查看价格 ↗"
+    },
+    {
+      "sel": ".intro .secondary span",
+      "text": "观看演示"
+    },
+    {
+      "sel": ".preset-bank-title",
+      "text": "出厂预设 · 26 种音色"
+    },
+    {
+      "sel": ".ai-feat h4",
+      "text": [
+        "乐理与和声",
+        "按描述调整自动化",
+        "工程内操作",
+        "本地创作"
+      ]
+    },
+    {
+      "sel": ".ai-feat p",
+      "text": [
+        "了解你项目的调性、音阶与速度。建议和声合理的声部编排与调式互换。",
+        "通过 llama.cpp 在你的 GPU 上运行 GGUF 模型，或接入 Claude/OpenAI。一行配置即可切换。",
+        "AI 不只是说说 — 它会实时创建轨道、绘制自动化、加载乐器、施加效果。",
+        "无遥测、无云端上传。未发行的电影配乐永不离开你的录音棚硬盘。"
+      ]
+    },
+    {
+      "sel": ".chat-name",
+      "text": "Blitz 助手"
+    },
+    {
+      "sel": ".purchase .secondary",
+      "text": "凭序列号下载 ↓"
+    },
+    {
+      "sel": ".chapters a",
+      "text": [
+        "试听",
+        "工作室",
+        "音色预设",
+        "AI 助手",
+        "键盘",
+        "技术规格",
+        "授权"
+      ]
+    },
+    {
+      "sel": ".stat-label",
+      "text": [
+        "GM 乐器",
+        "4OSC 预设",
+        "Faust 效果器",
+        "不限轨道数"
+      ]
+    },
+    {
+      "sel": ".vshow-eyebrow",
+      "text": "作品试听"
+    },
+    {
+      "sel": ".vshow-head h2",
+      "text": "在 Blitz 中完成的一首曲子"
+    },
+    {
+      "sel": ".vshow-head p",
+      "text": "演示中的作曲、编配、混音和表情曲线都由 Blitz 内的 AI 生成。点击播放，听听它如何处理每个声部。"
+    },
+    {
+      "sel": ".vnote-item strong",
+      "text": [
+        "作曲",
+        "编配",
+        "混音与均衡",
+        "演奏表情"
+      ]
+    },
+    {
+      "sel": ".vnote-item span",
+      "text": [
+        "用一段文字生成和弦走向、旋律和对位声部。",
+        "在 261 种音色中选择乐器并编写分轨。",
+        "逐轨调整增益、均衡和效果链。",
+        "为音符写入力度和表情曲线。"
+      ]
+    },
+    {
+      "sel": ".section-tag",
+      "text": [
+        "工作室",
+        "AI 助手",
+        "音乐键盘",
+        "技术规格"
+      ]
+    },
+    {
+      "sel": ".section-title",
+      "text": [
+        "录音与制作",
+        "和 AI 一起编曲",
+        "弹一段旋律",
+        "音频引擎与兼容性"
+      ]
+    },
+    {
+      "sel": ".section-sub",
+      "text": [
+        "在同一条时间线上录制音频和 MIDI，使用内置合成器和效果器调整音色。",
+        "助手能读取工程的调性、速度和轨道设置，再根据你的描述调整和声与自动化。",
+        "点击下方琴键，或在键盘完整显示时按对应字母键试听。在 Blitz 中按 Ctrl+K 开启音乐键盘。",
+        "查看支持的插件格式、音频设备和本地模型。"
+      ]
+    },
+    {
+      "sel": ".card-body h3",
+      "text": [
+        "261 种 GM 乐器",
+        "4OSC 减法合成器",
+        "Faust DSP 效果器",
+        "多轨音频与 MIDI"
+      ]
+    },
+    {
+      "sel": ".card-body p",
+      "text": [
+        "从钢琴、弦乐、铜管到吉他与合成器，按类别查找适合的音色。",
+        "组合四个振荡器，用滤波器、包络和 LFO 调节音色。",
+        "为轨道加入混响、磁带漂移和立体声扩展等效果。",
+        "在多轨时间线上录制并编辑音频和 MIDI，安排不同声部。"
+      ]
+    },
+    {
+      "sel": ".spec-cat",
+      "text": [
+        "音频引擎",
+        "格式",
+        "音频输入与输出",
+        "AI 运行环境"
+      ]
+    }
   ]
 });

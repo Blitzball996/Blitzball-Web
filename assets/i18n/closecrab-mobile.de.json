@@ -2,7 +2,7 @@
   "nodes": [
     {
       "sel": ".rm-eyebrow-txt",
-      "text": "CloseCrab · Mobile Remote"
+      "text": "BlitzCode · Mobile Remote"
     },
     {
       "sel": ".rm-h1",
@@ -10,11 +10,11 @@
     },
     {
       "sel": ".rm-hero-sub",
-      "text": "Step away from the desk without stopping the work. <strong>CloseCrab Mobile</strong> drives your already-running CloseCrab from any phone — full touch terminal, live thinking bar, and a team leaderboard — over <strong>Tailscale, ZeroTier or Cloudflare Tunnel</strong>. Your code never leaves your machine."
+      "text": "Step away from the desk without stopping the work. <strong>BlitzCode Mobile</strong> drives your already-running BlitzCode from any phone — full touch terminal, live thinking bar, and a team leaderboard — over <strong>Tailscale, ZeroTier or Cloudflare Tunnel</strong>. Your code never leaves your machine."
     },
     {
       "sel": ".rm-cta-get span:last-child",
-      "text": "Get CloseCrab"
+      "text": "Get BlitzCode"
     },
     {
       "sel": ".rm-cta-how span:last-child",
@@ -98,7 +98,7 @@
     },
     {
       "sel": ".rm-f1-p",
-      "text": "A real PTY, finger-friendly. Swipe to scroll, a quick-key bar for ^C / Tab / Esc, and a mobile input box — the full CloseCrab session, not a cut-down view."
+      "text": "A real PTY, finger-friendly. Swipe to scroll, a quick-key bar for ^C / Tab / Esc, and a mobile input box — the full BlitzCode session, not a cut-down view."
     },
     {
       "sel": ".rm-f2-h",
@@ -106,7 +106,7 @@
     },
     {
       "sel": ".rm-f2-p",
-      "text": "Instead of stacks of \"Waiting for response…\", one calm wave animation shows when CloseCrab is reasoning or running a tool — readable at a glance on a phone."
+      "text": "Instead of stacks of \"Waiting for response…\", one calm wave animation shows when BlitzCode is reasoning or running a tool — readable at a glance on a phone."
     },
     {
       "sel": ".rm-f3-h",
@@ -122,7 +122,7 @@
     },
     {
       "sel": ".rm-f4-p",
-      "text": "While CloseCrab spins up, a random mini-game loads — Snake, Tetris, Pinball, Tank, and more. The wait becomes a break."
+      "text": "While BlitzCode spins up, a random mini-game loads — Snake, Tetris, Pinball, Tank, and more. The wait becomes a break."
     },
     {
       "sel": ".rm-f5-h",
@@ -150,11 +150,11 @@
     },
     {
       "sel": ".rm-how-p",
-      "text": "CloseCrab Mobile is a tiny local service that bridges your phone to the CloseCrab already running on your PC."
+      "text": "BlitzCode Mobile is a tiny local service that bridges your phone to the BlitzCode already running on your PC."
     },
     {
       "sel": ".rm-s1",
-      "text": "<html><b>Activate CloseCrab on your PC.</b> The desktop app stores your license — Mobile Remote reuses it, so there's no second login on your phone."
+      "text": "<html><b>Activate BlitzCode on your PC.</b> The desktop app stores your license — Mobile Remote reuses it, so there's no second login on your phone."
     },
     {
       "sel": ".rm-s2",
@@ -162,7 +162,7 @@
     },
     {
       "sel": ".rm-s3",
-      "text": "<html><b>Open the link on your phone.</b> Tap \"New Session\" and you're driving CloseCrab — over your private mesh network or the tunnel."
+      "text": "<html><b>Open the link on your phone.</b> Tap \"New Session\" and you're driving BlitzCode — over your private mesh network or the tunnel."
     },
     {
       "sel": ".rm-acc-kicker",
@@ -210,7 +210,7 @@
     },
     {
       "sel": ".rm-m3-p",
-      "text": "Built in. CloseCrab opens a cloudflared tunnel on launch and prints a public URL — open it on any device, no VPN."
+      "text": "Built in. BlitzCode opens a cloudflared tunnel on launch and prints a public URL — open it on any device, no VPN."
     },
     {
       "sel": ".rm-m3-c",
@@ -222,7 +222,7 @@
     },
     {
       "sel": ".rm-sec-1",
-      "text": "<html><b>License-bound.</b> Mobile Remote only starts on a machine with an active CloseCrab license and remote enabled — verified on every launch."
+      "text": "<html><b>License-bound.</b> Mobile Remote only starts on a machine with an active BlitzCode license and remote enabled — verified on every launch."
     },
     {
       "sel": ".rm-sec-2",
@@ -238,19 +238,19 @@
     },
     {
       "sel": ".rm-cta-eyebrow",
-      "text": "CloseCrab Mobile Remote"
+      "text": "BlitzCode Mobile Remote"
     },
     {
       "sel": ".rm-cta-h",
-      "text": "<html>Already have CloseCrab? <em>You already have this.</em>"
+      "text": "<html>Already have BlitzCode? <em>You already have this.</em>"
     },
     {
       "sel": ".rm-cta-p",
-      "text": "<html>Mobile Remote ships with CloseCrab-Unified. Activate, run <code>closecrab-web</code>, and scan the link. No extra purchase."
+      "text": "<html>Mobile Remote ships with BlitzCode. Activate, run <code>closecrab-web</code>, and scan the link. No extra purchase."
     },
     {
       "sel": ".rm-cta-dl",
-      "text": "⬇ Get CloseCrab"
+      "text": "⬇ Get BlitzCode"
     },
     {
       "sel": ".rm-cta-acc",

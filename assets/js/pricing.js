@@ -10,14 +10,14 @@
 
   var TXT = {
     en: {
-      eyebrow: 'Step 1 — pick your tool',
-      h1a: 'Which one are you', h1b: 'buying today?',
-      lede: 'Two very different tools, one very simple deal: pay once, own it forever. Pick a product to see its pricing.',
+      eyebrow: 'Pricing',
+      h1a: 'Desktop', h1b: 'licenses',
+      lede: 'Choose an app to compare licenses. Each purchase includes v1.x updates.',
       b_tag: 'Native AI digital audio workstation',
       c_tag: 'Terminal-native AI coding agent',
       b_m1: 'instruments', b_m2: '/ CLAP host', b_m3: 'zero-latency core',
       c_m1: 'token context', c_m2: 'GGUF or API', c_m3: 'single binary',
-      once_s: 'one-time', see: 'See Blitz pricing →', see2: 'See CloseCrab pricing →',
+      once_s: 'one-time', see: 'See Blitz pricing →', see2: 'See BlitzCode pricing →',
       hint_a: 'Already bought?', hint_b: 'Enter your license key to download →',
       back: 'All products', learn: 'Product tour →',
       pro: 'Pro', team: 'Studio / Team',
@@ -27,21 +27,22 @@
       per_team: 'one-time · 5 seats',
       buy: 'Buy', soon: 'Coming soon',
       popular: 'Best value',
+      note2: '30-day refund policy ·', note3: 'Refund policy', note4: 'Terms',
       note: 'Checkout is handled by <b>Creem</b>, our Merchant of Record — we never see or store your card number. Cards, Alipay and PayPal accepted. Your license key is emailed the moment payment clears.',
       f_blitz_pro: ['Full Blitz DAW, all 261 instruments', 'Programmable synth + Faust FX chain', 'VST3 / CLAP hosting, unlimited tracks', 'Composer AI, runs on your machine', 'Commercial-use license', 'Lifetime v1.x updates, no subscription'],
       f_blitz_team: ['Everything in Pro × 5 seats', 'Shared project & preset library', 'Team Mode collaboration', 'Dedicated support channel', 'Invoice / PO billing', 'Add more seats anytime'],
-      f_crab_pro: ['Full CloseCrab agent, no usage caps', 'Local GGUF models or Claude / OpenAI', '1M token context window', 'Remote control + mobile companion', 'Commercial-use license', 'Lifetime v1.x updates, no subscription'],
+      f_crab_pro: ['Full BlitzCode agent, no usage caps', 'Local GGUF models or Claude / OpenAI', '1M token context window', 'Remote control + mobile companion', 'Commercial-use license', 'Lifetime v1.x updates, no subscription'],
       f_crab_team: ['Everything in Pro × 5 seats', 'Team leaderboard & shared presence', 'Shared prompt / config library', 'Dedicated support channel', 'Invoice / PO billing', 'Add more seats anytime']
     },
     zh: {
-      eyebrow: '第一步 — 选择你的工具',
-      h1a: '今天你想', h1b: '买哪一个？',
-      lede: '两款完全不同的工具，一个极简的规则：一次付费，永久拥有。选一个产品查看它的定价。',
+      eyebrow: '产品定价',
+      h1a: '桌面软件', h1b: '授权',
+      lede: '选择产品，查看授权方案。一次购买，包含 v1.x 版本更新。',
       b_tag: '原生 AI 数字音频工作站',
       c_tag: '终端原生 AI 编程智能体',
       b_m1: '种乐器', b_m2: '/ CLAP 宿主', b_m3: '零延迟内核',
       c_m1: 'token 上下文', c_m2: '本地或 API', c_m3: '单文件二进制',
-      once_s: '一次买断', see: '查看 Blitz 定价 →', see2: '查看 CloseCrab 定价 →',
+      once_s: '一次买断', see: '查看 Blitz 定价 →', see2: '查看 BlitzCode 定价 →',
       hint_a: '已经购买？', hint_b: '输入序列号下载 →',
       back: '全部产品', learn: '产品介绍 →',
       pro: '专业版', team: '工作室 / 团队版',
@@ -50,11 +51,12 @@
       per_once: '一次买断 · 终身 v1.x 更新',
       per_team: '一次买断 · 5 个席位',
       buy: '购买', soon: '即将上线',
-      popular: '最划算',
+      popular: '个人版',
+      note2: '30 天退款政策 ·', note3: '退款政策', note4: '服务条款',
       note: '收银由我们的记录商户 <b>Creem</b> 处理 —— 我们不会接触或存储你的卡号。支持信用卡、支付宝与 PayPal。付款成功后序列号会立刻发到你的邮箱。',
       f_blitz_pro: ['完整 Blitz DAW，261 种乐器全解锁', '可编程合成器 + Faust 效果链', 'VST3 / CLAP 宿主，音轨无上限', '作曲 AI，完全在本地运行', '商业使用授权', '终身 v1.x 更新，无订阅'],
       f_blitz_team: ['包含专业版全部 × 5 席位', '共享工程与预设库', '团队协作模式', '专属支持渠道', '支持发票 / 对公结算', '可随时增加席位'],
-      f_crab_pro: ['完整 CloseCrab 智能体，无用量上限', '本地 GGUF 模型或 Claude / OpenAI', '100 万 token 上下文', '远程控制 + 手机端伴侣', '商业使用授权', '终身 v1.x 更新，无订阅'],
+      f_crab_pro: ['完整 BlitzCode 智能体，无用量上限', '本地 GGUF 模型或 Claude / OpenAI', '100 万 token 上下文', '远程控制 + 手机端伴侣', '商业使用授权', '终身 v1.x 更新，无订阅'],
       f_crab_team: ['包含专业版全部 × 5 席位', '团队排行榜与在线状态', '共享 prompt / 配置库', '专属支持渠道', '支持发票 / 对公结算', '可随时增加席位']
     }
   };
@@ -96,7 +98,7 @@
   function renderPayMethods() {
     var L = P.lang();
     els.pay.innerHTML = P.PAY_METHODS.map(function (m) {
-      return '<span class="px-paym">' + m.icon + ' <b>' +
+      return '<span class="px-paym"><b>' +
         (L === 'zh' ? m.name_zh : m.name_en) + '</b></span>';
     }).join('');
   }
@@ -164,7 +166,7 @@
     });
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (push !== false) history.replaceState(null, '', '?p=' + id);
+    if (push !== false) history.replaceState(null, '', '?p=' + (id === 'closecrab' ? 'blitzcode' : id));
   }
 
   function showChooser() {
@@ -197,6 +199,7 @@
   var initial = (new URLSearchParams(location.search).get('p') ||
                  location.hash.replace('#', '')).toLowerCase();
   renderStaticText();
+  if (initial === 'blitzcode') initial = 'closecrab';
   if (P.PRODUCTS[initial]) showProduct(initial, false);
 
   // Re-render when the language toggle flips <html lang>.

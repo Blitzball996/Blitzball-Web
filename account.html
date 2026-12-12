@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="page-title">我的账号 / My Account — Blitzball Labs</title>
 <link rel="icon" href="logo.png" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/index.css">
 <style>
   .acc-wrap{max-width:880px;margin:0 auto;padding:120px 20px 60px;position:relative;z-index:5}
   .acc-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:8px}
@@ -44,11 +42,11 @@
   .sw input:disabled + .track{opacity:.45;cursor:not-allowed}
   .remote-na{color:var(--text-muted);font-size:12px;font-family:var(--font-mono,monospace)}
 </style>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pages.css">
 </head>
-<body>
-<div class="bg-aurora"><i class="au au1"></i><i class="au au2"></i><i class="au au3"></i></div>
-<div class="bg-grid"></div><div class="bg-noise"></div>
-<a href="index.html" class="brand-link">Blitzball<em>Labs</em></a>
+<body class="identity">
+<a href="index.html" class="brand-link">Blitzball Labs</a>
 <button class="lang-tog" id="langTog">EN</button>
 
 <div class="acc-wrap">
@@ -76,7 +74,7 @@
       order:"订单",date:"购买于",receipt:"查看收据",copied:"已复制！",oneDevice:"一码一机",
       remoteTitle:"手机远程遥控",
       remoteOn:"已开启",remoteOff:"已关闭",
-      remoteDesc:"开启后，可在你已激活的电脑上运行 CloseCrab-Web，用手机通过 Tailscale / ZeroTier / Cloudflare 隧道遥控。关闭即吊销该设备的所有手机遥控访问。",
+      remoteDesc:"开启后，可在你已激活的电脑上运行 BlitzCode Mobile，用手机通过 Tailscale / ZeroTier / Cloudflare 隧道遥控。关闭即吊销该设备的所有手机遥控访问。",
       remoteNeedActivate:"需先在电脑上激活此序列号才能开启遥控。",
       remoteHelp:"电脑端运行 <code>closecrab-web</code> 即可，启动时会自动校验本机授权。",
       remoteFail:"操作失败，请重试。"},
@@ -85,7 +83,7 @@
       order:"Order",date:"Purchased",receipt:"View receipt",copied:"Copied!",oneDevice:"one key · one device",
       remoteTitle:"Phone remote control",
       remoteOn:"On",remoteOff:"Off",
-      remoteDesc:"When on, run CloseCrab-Web on your activated PC to drive it from your phone over Tailscale / ZeroTier / Cloudflare Tunnel. Turning it off revokes all phone-remote access bound to this device.",
+      remoteDesc:"When on, run BlitzCode Mobile on your activated PC to drive it from your phone over Tailscale / ZeroTier / Cloudflare Tunnel. Turning it off revokes all phone-remote access bound to this device.",
       remoteNeedActivate:"Activate this key on a PC first to enable remote control.",
       remoteHelp:"On the PC just run <code>closecrab-web</code> — it verifies this machine's license on startup.",
       remoteFail:"Action failed, please retry."}
@@ -103,7 +101,7 @@
     location.href='login.html';
   };
 
-  function prodName(p){ if(p.indexOf('BD')===0)return'Blitz DAW'; if(p.indexOf('CC')===0)return'CloseCrab'; return p; }
+  function prodName(p){ if(p.indexOf('BD')===0)return'Blitz DAW'; if(p.indexOf('CC')===0)return'BlitzCode'; return p; }
 
   async function load(){
     var res=await fetch(API+'/api/account/licenses',{credentials:'include'});
@@ -125,7 +123,7 @@
     bindRemoteToggles();
   }
 
-  // Remote-control card — CloseCrab keys only (CC*). DAW keys skip it.
+  // Remote-control card — BlitzCode keys only (CC*). DAW keys skip it.
   function remoteCard(x){
     if(String(x.product).indexOf('CC')!==0) return '';
     var enabled = x.remote_enabled !== false;

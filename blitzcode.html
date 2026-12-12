@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n-ns="closecrab">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlitzCode — Local-First AI Coding Assistant | Blitzball Labs</title>
+<meta name="description" content="BlitzCode — a single 3.2 MB C++17 binary. 59 native tools, 84 commands, multi-agent collaboration, RAG, Team Mode, voice I/O. Runs LLMs on your GPU or any API.">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="stylesheet" href="assets/css/closecrab.css">
+<link rel="stylesheet" href="assets/css/video.css">
+<style>
+/* Mobile-remote section (rmt- scoped; new classes keep i18n positional selectors intact) */
+.rmt-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;max-width:1100px;margin:0 auto;padding:0 24px}
+.rmt-list{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:16px}
+.rmt-list li{display:flex;align-items:flex-start;gap:14px;font-size:16px;line-height:1.5;color:var(--text-dim)}
+.rmt-list li span{font-size:22px;flex:none;line-height:1}
+.rmt-cta{margin-top:6px}
+.rmt-phone-wrap{display:flex;justify-content:center}
+.rmt-phone{width:250px;height:430px;background:#05080f;border:9px solid #11161f;border-radius:38px;box-shadow:0 26px 70px rgba(0,0,0,.6),0 0 0 1px rgba(0,255,213,.18);position:relative;overflow:hidden}
+.rmt-phone::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:104px;height:20px;background:#11161f;border-radius:0 0 13px 13px;z-index:6}
+.rmt-scr{position:absolute;inset:0;border-radius:29px;background:linear-gradient(180deg,#060a14,#020610);display:flex;flex-direction:column;font-family:var(--font-mono)}
+.rmt-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;border-bottom:1px solid var(--border)}
+.rmt-t{font-family:var(--font-display);font-weight:700;font-size:14px;color:var(--text)}
+.rmt-dot{font-size:9px;color:var(--green);border:1px solid rgba(57,255,122,.3);border-radius:100px;padding:2px 8px}
+.rmt-body{flex:1;padding:12px 14px;font-size:10px;line-height:1.7;color:var(--text-dim)}
+.rmt-pr{color:var(--cyan)}.rmt-cmd{color:var(--text)}.rmt-tl{color:var(--green)}.rmt-dim{color:var(--text-faint)}
+.rmt-think{display:flex;align-items:center;gap:8px;margin:0 12px 8px;padding:8px 12px;background:rgba(0,255,213,.06);border:1px solid var(--border);border-radius:10px}
+.rmt-wave{display:flex;gap:3px;align-items:flex-end;height:13px}
+.rmt-wave i{width:3px;background:var(--cyan);border-radius:2px;animation:rmtw 1s ease-in-out infinite}
+.rmt-wave i:nth-child(1){height:6px}.rmt-wave i:nth-child(2){height:12px;animation-delay:.12s}.rmt-wave i:nth-child(3){height:8px;animation-delay:.24s}.rmt-wave i:nth-child(4){height:13px;animation-delay:.36s}
+@keyframes rmtw{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+.rmt-think-l{font-size:10px;color:var(--cyan)}
+.rmt-keys{display:flex;gap:5px;padding:8px 12px 16px}
+.rmt-keys b{font-size:9px;padding:5px 9px;border-radius:6px;background:var(--surface-2);color:var(--text-dim);font-weight:500}
+@media(max-width:860px){.rmt-grid{grid-template-columns:1fr;gap:36px}.rmt-phone-wrap{order:-1}}
+</style>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/product.css">
+</head>
+<body>
+<header class="site-header"><a href="index.html">Blitzball Labs</a></header>
+<main>
+  <section class="stage" id="overview">
+    <picture class="plate">
+      <source media="(max-width:760px)" srcset="assets/art/blitzcode-detail.webp">
+      <img src="assets/art/blitzcode.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="intro">
+      <div class="overline">AI coding assistant</div>
+      <h1 dir="ltr">BlitzCode</h1>
+      <p>An AI coding agent for your terminal. Search, edit and test across a project using local models on your GPU or an API of your choice.</p>
+      <div class="calls">
+        <a class="action" href="pricing.html?p=blitzcode">View pricing ↗</a>
+        <a class="secondary" href="#watch"><i class="play" aria-hidden="true"></i><span>Watch demo</span></a>
+      </div>
+    </div>
+  </section>
+  <nav class="chapters" aria-label="BlitzCode">
+    <a href="#terminal">Terminal</a>
+    <a href="#tools">Tools</a>
+    <a href="#agents">Agents</a>
+    <a href="#providers">Models</a>
+    <a href="#specs">Specs</a>
+    <a href="#mobile">Mobile</a>
+    <a href="#watch">Demo</a>
+    <a href="#download">License</a>
+  </nav>
+<!-- Stats -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat-card reveal"><div class="stat-num" data-target="59">59</div><div class="stat-unit">Tools</div><div class="stat-lbl">native C++17</div></div>
+    <div class="stat-card reveal"><div class="stat-num" data-target="84">84</div><div class="stat-unit">Commands</div><div class="stat-lbl">slash + chat</div></div>
+    <div class="stat-card reveal"><div class="stat-num">3.2<span style="font-size:0.5em">MB</span></div><div class="stat-unit">Binary</div><div class="stat-lbl">single executable</div></div>
+    <div class="stat-card reveal"><div class="stat-num">1M</div><div class="stat-unit">Tokens</div><div class="stat-lbl">Opus 4.7 context</div></div>
+  </div>
+</section>
+
+<!-- Section 1: Real-time terminal -->
+<section class="section" id="terminal">
+  <div class="section-head reveal">
+    <div class="kicker">▌ Real-time terminal</div>
+    <h2>A refactor in the terminal</h2>
+    <p>Every keystroke, BlitzCode is calling tools in parallel, reasoning, writing files. Below is a real session fragment.</p>
+  </div>
+  <div class="term-show">
+    <div class="term-bar">
+      <span class="td td-r"></span><span class="td td-y"></span><span class="td td-g"></span>
+      <span class="term-title">blitzcode — refactor session</span>
+      <span class="term-meta">3 sub-agents · parallel</span>
+    </div>
+    <div class="term-body big">
+<div class="line"><span class="prompt">›</span><span class="typed">audit auth module and add rate limiting</span></div>
+<div class="line dim">— planning · 3 sub-agents spawned</div>
+<div class="line agent">[a1] Grep "rate.?limit" src/auth/</div>
+<div class="line tool">  → 0 matches · adding middleware</div>
+<div class="line agent">[a2] Read src/auth/middleware.cpp · 412 lines</div>
+<div class="line agent">[a3] Read CMakeLists.txt · 88 lines</div>
+<div class="line ai">all three agents converged. proposing TokenBucket(10rps, burst=20) at handler entry.</div>
+<div class="line tool">  → Edit src/auth/middleware.cpp +47 -3</div>
+<div class="line tool">  → Edit src/auth/CMakeLists.txt +1 -0</div>
+<div class="line tool">  → Write tests/auth/rate_limit_test.cpp · 124 lines</div>
+<div class="line ok">✓ build · 0 warnings · 12.4s</div>
+<div class="line ok">✓ tests · 47 passed · 0 failed</div>
+<div class="line dim">$ git diff --stat</div>
+<div class="line"><span class="prompt">›</span><span class="caret">▍</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Features -->
+<section class="section dark">
+  <div class="section-head reveal">
+    <div class="kicker">▌ Core features</div>
+    <h2>Inside BlitzCode</h2>
+    <p>Each tool is compiled C++ in the binary — no Python bridge, no npm, no runtime.</p>
+  </div>
+  <div class="feat-grid">
+    <div class="feat reveal" data-color="purple"><div class="feat-ico">◈</div><h3>Local-first LLM</h3><p>llama.cpp + CUDA 12 runs GGUF models directly on your GPU. Qwen, Llama, DeepSeek, Mistral — switch with one config line.</p><div class="feat-tags"><span>CUDA</span><span>GGUF</span><span>llama.cpp</span></div></div>
+    <div class="feat reveal" data-color="pink"><div class="feat-ico">⬡</div><h3>Multi-agent coordinator</h3><p>Main agent dispatches sub-agents in parallel. Each carries its own context window, results converge for continued reasoning.</p><div class="feat-tags"><span>parallel</span><span>cache-share</span></div></div>
+    <div class="feat reveal"><div class="feat-ico">⌬</div><h3>59 native tools</h3><p>File, Shell, Grep, Edit, Web, Git, REPL, Notebook, MCP, Memory, RAG, Hooks… all C++ native.</p><div class="feat-tags"><span>file</span><span>shell</span><span>git</span><span>web</span></div></div>
+    <div class="feat reveal" data-color="gold"><div class="feat-ico">∞</div><h3>1M token context</h3><p>Full Opus 4.7 window. Auto-compact, memory system, and RAG retrieval stacked — never lose context.</p><div class="feat-tags"><span>1M ctx</span><span>auto-compact</span></div></div>
+    <div class="feat reveal" data-color="blue"><div class="feat-ico">◎</div><h3>RAG · FAISS</h3><p>Local vector store. Tree-sitter parses code → embeds → FAISS index. Relevant code retrieved per query.</p><div class="feat-tags"><span>FAISS</span><span>tree-sitter</span></div></div>
+    <div class="feat reveal" data-color="magenta"><div class="feat-ico">◬</div><h3>Team Mode</h3><p>Multi-client parallel inference, shared knowledge base, leaderboard, achievements. One GPU serves the whole team.</p><div class="feat-tags"><span>multi-client</span><span>shared</span></div></div>
+    <div class="feat reveal" data-color="green"><div class="feat-ico">◯</div><h3>Voice I/O</h3><p>Whisper.cpp ASR + built-in TTS. Talk to the AI, the AI talks back. Zero-latency loop.</p><div class="feat-tags"><span>Whisper</span><span>TTS</span></div></div>
+    <div class="feat reveal" data-color="orange"><div class="feat-ico">▣</div><h3>Permission sandbox</h3><p>Every tool call goes through allow/ask/deny rules. Path-scoped, command-scoped, network-scoped — your choice.</p><div class="feat-tags"><span>sandbox</span><span>policy</span></div></div>
+    <div class="feat reveal"><div class="feat-ico">⌥</div><h3>MCP protocol</h3><p>Model Context Protocol clients and servers built in. Plug any MCP tool into the agent loop.</p><div class="feat-tags"><span>MCP</span><span>extensible</span></div></div>
+  </div>
+</section>
+
+<!-- Section 3: Tools -->
+<section class="section" id="tools">
+  <div class="section-head reveal">
+    <div class="kicker">▌ 59 native tools</div>
+    <h2>Built-in tools</h2>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-cat reveal"><h4>Filesystem · Shell</h4><ul><li>read_file</li><li>write_file</li><li>edit_file</li><li>multi_edit</li><li>glob</li><li>grep</li><li>list_dir</li><li>shell_exec</li><li>background_exec</li><li>kill_proc</li></ul></div>
+    <div class="tool-cat reveal"><h4>Code · Git</h4><ul><li>git_status</li><li>git_diff</li><li>git_commit</li><li>git_log</li><li>git_branch</li><li>tree_sitter</li><li>repl_python</li><li>repl_node</li><li>notebook_edit</li><li>format</li></ul></div>
+    <div class="tool-cat reveal"><h4>Web · Network</h4><ul><li>web_fetch</li><li>web_search</li><li>web_render</li><li>http_get</li><li>http_post</li><li>mcp_call</li><li>mcp_list</li><li>browse</li><li>download</li><li>upload</li></ul></div>
+    <div class="tool-cat reveal"><h4>AI · Memory</h4><ul><li>rag_index</li><li>rag_query</li><li>memory_store</li><li>memory_search</li><li>summarize</li><li>todo_write</li><li>think</li><li>agent_spawn</li><li>skill_invoke</li><li>schedule</li></ul></div>
+    <div class="tool-cat reveal"><h4>Voice · I/O</h4><ul><li>tts_speak</li><li>asr_listen</li><li>screenshot</li><li>clipboard</li><li>notify</li><li>open_url</li><li>file_dialog</li><li>read_stdin</li><li>tail</li><li>watch</li></ul></div>
+    <div class="tool-cat reveal"><h4>System · Misc</h4><ul><li>env_get</li><li>env_set</li><li>cwd</li><li>sysinfo</li><li>process_list</li><li>file_stat</li><li>checksum</li><li>compress</li><li>decompress</li><li>hooks_emit</li></ul></div>
+  </div>
+</section>
+
+<!-- Section 4: Multi-agent flow -->
+<section class="section dark" id="agents">
+  <div class="section-head reveal">
+    <div class="kicker">▌ Multi-agent</div>
+    <h2>Parallel agents</h2>
+    <p>Coordinator splits complex tasks into parallel sub-agents, each with its own context window and tool subset.</p>
+  </div>
+  <div class="agent-flow">
+    <div class="agent-node main reveal">
+      <div class="ag-ico">◉</div>
+      <div class="ag-name">Coordinator</div>
+      <div class="ag-meta">claude-opus-4-7 · 1M ctx</div>
+      <div class="ag-tools">dispatches · merges · plans</div>
+    </div>
+    <div class="agent-arrows"><span></span><span></span><span></span><span></span></div>
+    <div class="agent-row">
+      <div class="agent-node reveal"><div class="ag-ico">◐</div><div class="ag-name">Researcher</div><div class="ag-meta">grep · read · web</div></div>
+      <div class="agent-node reveal"><div class="ag-ico">◑</div><div class="ag-name">Coder</div><div class="ag-meta">edit · write · build</div></div>
+      <div class="agent-node reveal"><div class="ag-ico">◒</div><div class="ag-name">Tester</div><div class="ag-meta">shell · run · diff</div></div>
+      <div class="agent-node reveal"><div class="ag-ico">◓</div><div class="ag-name">Reviewer</div><div class="ag-meta">analyze · suggest</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: Providers -->
+<section class="section" id="providers">
+  <div class="section-head reveal">
+    <div class="kicker">▌ Any model · anywhere</div>
+    <h2>Local and hosted models</h2>
+  </div>
+  <div class="prov-grid">
+    <div class="prov local reveal">
+      <div class="prov-h"><span class="prov-ico">◆</span> Local · llama.cpp</div>
+      <code>provider: local<br>model_path: models/qwen-7b.Q4_K_M.gguf<br>gpu_layers: 35</code>
+    </div>
+    <div class="prov reveal">
+      <div class="prov-h"><span class="prov-ico">◆</span> Anthropic</div>
+      <code>provider: anthropic<br>model: claude-opus-4-7<br>api_key: $ANTHROPIC_KEY</code>
+    </div>
+    <div class="prov reveal">
+      <div class="prov-h"><span class="prov-ico">◆</span> OpenAI</div>
+      <code>provider: openai<br>model: gpt-4o<br>api_key: $OPENAI_KEY</code>
+    </div>
+    <div class="prov reveal">
+      <div class="prov-h"><span class="prov-ico">◆</span> Ollama</div>
+      <code>provider: ollama<br>base_url: http://localhost:11434<br>model: llama3.1</code>
+    </div>
+    <div class="prov reveal">
+      <div class="prov-h"><span class="prov-ico">◆</span> LM Studio</div>
+      <code>provider: lmstudio<br>base_url: http://localhost:1234/v1<br>model: deepseek-coder</code>
+    </div>
+    <div class="prov reveal">
+      <div class="prov-h"><span class="prov-ico">◆</span> OpenAI-compatible</div>
+      <code>provider: openai<br>base_url: https://your-proxy/v1<br>model: any-model</code>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: Specs -->
+<section class="section dark" id="specs">
+  <div class="section-head reveal">
+    <div class="kicker">▌ Tech specs</div>
+    <h2>Specifications</h2>
+  </div>
+  <div class="specs-table reveal">
+    <div class="spec-row"><div class="spec-k">Language</div><div class="spec-v">C++17 · CUDA 12 · CMake<span class="spec-tag">~170 source files</span></div></div>
+    <div class="spec-row"><div class="spec-k">Binary size</div><div class="spec-v">~3.2 MB<span class="spec-tag">single executable</span><span class="spec-tag">stripped</span></div></div>
+    <div class="spec-row"><div class="spec-k">Inference</div><div class="spec-v">llama.cpp · GGUF · CUDA / Metal / CPU<span class="spec-tag">Q4_K_M</span><span class="spec-tag">Q8_0</span></div></div>
+    <div class="spec-row"><div class="spec-k">Context window</div><div class="spec-v">1,000,000 tokens · auto-compact at 800K<span class="spec-tag">Claude Opus 4.7</span></div></div>
+    <div class="spec-row"><div class="spec-k">RAG</div><div class="spec-v">FAISS · Tree-sitter · 384-dim embeddings<span class="spec-tag">local</span></div></div>
+    <div class="spec-row"><div class="spec-k">Tools</div><div class="spec-v">59 native + MCP clients<span class="spec-tag">extensible</span></div></div>
+    <div class="spec-row"><div class="spec-k">Commands</div><div class="spec-v">84 slash + chat commands</div></div>
+    <div class="spec-row"><div class="spec-k">Skills</div><div class="spec-v">11 built-in · directory-loaded plugins</div></div>
+    <div class="spec-row"><div class="spec-k">Voice</div><div class="spec-v">Whisper.cpp ASR · Windows SAPI / system TTS</div></div>
+    <div class="spec-row"><div class="spec-k">Protocols</div><div class="spec-v">MCP · OpenAI-compat · Anthropic Messages<span class="spec-tag">JSON-RPC</span></div></div>
+    <div class="spec-row"><div class="spec-k">Storage</div><div class="spec-v">SQLite · YAML config · zero database server</div></div>
+    <div class="spec-row"><div class="spec-k">Platforms</div><div class="spec-v">Windows 10/11 · Linux · macOS</div></div>
+  </div>
+</section>
+
+<!-- Mobile Remote -->
+<section class="section" id="mobile">
+  <div class="section-head reveal">
+    <div class="kicker">▌ Mobile remote</div>
+    <h2>Remote access from your phone</h2>
+    <p>Drive a running BlitzCode from your phone — full touch terminal, live thinking bar, team leaderboard — over Tailscale, ZeroTier or a Cloudflare tunnel. Code stays on your machine.</p>
+  </div>
+  <div class="rmt-grid">
+    <div class="rmt-copy reveal">
+      <ul class="rmt-list">
+        <li class="rmt-li1"><span>📟</span> Real PTY terminal, finger-friendly — swipe, quick-keys, mobile input</li>
+        <li class="rmt-li2"><span>🌊</span> One calm thinking bar instead of stacked "waiting…" lines</li>
+        <li class="rmt-li3"><span>🏆</span> Team Mode leaderboard — local board + cross-host global board</li>
+        <li class="rmt-li4"><span>🎮</span> 9 mini-games load while BlitzCode boots</li>
+        <li class="rmt-li5"><span>🔒</span> License-bound + token-gated — fails closed, never anonymous</li>
+      </ul>
+      <a href="blitzcode-mobile.html" class="btn btn-pri rmt-cta">Explore Mobile Remote →</a>
+    </div>
+    <div class="rmt-phone-wrap reveal">
+      <div class="rmt-phone"><div class="rmt-scr">
+        <div class="rmt-bar"><span class="rmt-t">BlitzCode</span><span class="rmt-dot">● live</span></div>
+        <div class="rmt-body">
+          <div><span class="rmt-pr">›</span> <span class="rmt-cmd">add rate limiting to auth</span></div>
+          <div class="rmt-dim rmt-plan">— 3 sub-agents planning</div>
+          <div class="rmt-tl rmt-r1">[a1] Grep rate.?limit → 0</div>
+          <div class="rmt-tl rmt-r2">→ Edit middleware.cpp +47 -3</div>
+          <div class="rmt-tl rmt-r3">✓ build · 47 tests pass</div>
+        </div>
+        <div class="rmt-think"><span class="rmt-wave"><i></i><i></i><i></i><i></i></span> <span class="rmt-think-l">Thinking…</span></div>
+        <div class="rmt-keys"><b>^C</b><b>Tab</b><b>Esc</b><b class="rmt-yes">Yes</b></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Demo video -->
+<section class="vshow" id="watch">
+  <div class="vshow-head reveal">
+    <div class="vshow-eyebrow">Watch · running on macOS</div>
+    <h2>BlitzCode on macOS</h2>
+    <p>BlitzCode on macOS: reading files, running the build, and landing an edit from the terminal you already live in.</p>
+  </div>
+
+  <div class="vframe reveal"
+       data-inline="false"
+       data-src="assets/video/closecrab-demo.mp4"
+       data-title="BlitzCode on macOS">
+    <button class="vframe-poster" type="button" aria-label="Play the BlitzCode demo video">
+      <img src="assets/art/terminal.webp" alt="" loading="lazy">
+      <span class="vframe-play" aria-hidden="true"></span>
+      <span class="vframe-label">Play demo</span>
+    </button>
+  </div>
+</section>
+
+<section class="purchase" id="download">
+  <h2>BlitzCode Pro</h2>
+  <div class="calls">
+    <a href="pricing.html?p=blitzcode" class="action">BlitzCode · $29.99 ↗</a>
+    <a href="download.html?p=blitzcode" class="secondary">Download with a license ↓</a>
+  </div>
+  <div class="resources">
+    <a href="https://github.com/Blitzball996/CloseCrab-Unified#readme" data-resource="docs">Documentation ↗</a>
+    <a href="https://github.com/Blitzball996/CloseCrab-Unified/releases" data-resource="releases">Releases ↗</a>
+  </div>
+</section>
+</main>
+<footer class="site-footer"></footer>
+<script src="assets/js/site.js"></script>
+
+<script src="assets/js/video.js" defer></script>
+<script src="assets/js/i18n.js"></script>
+<!-- Blitzball Labs analytics (auto: localhost in dev, same-origin in production) -->
+<script>(function(){var dev=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||location.protocol==='file:';var b=dev?'http://localhost:8090':'';var s=document.createElement('script');s.defer=true;s.src=b+'/analytics.js';s.setAttribute('data-endpoint',b+'/api/collect');(document.head||document.documentElement).appendChild(s);})();</script>
+</body>
+</html>

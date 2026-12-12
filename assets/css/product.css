@@ -1,0 +1,55 @@
+:root{
+  --purple:var(--signal);--purple-light:#ff985e;--cyan:#ff8350;--cyan-bright:#ffad75;
+  --pink:#ffab71;--gold:#fbc369;--green:#c2dfaa;--font-tech:var(--mono);
+  --gutter:max(var(--edge), (100vw - 1300px)/2);
+}
+.intro .overline{color:var(--paper)}
+.stage h1{font-size:clamp(60px,8.25vw,155px);white-space:nowrap}
+.chapters{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 3.5vw;border-bottom:1px solid var(--line);padding:18px var(--edge);font:550 15px/1.4 var(--face);background:#151515}
+.chapters a{padding:6px 0}
+.chapters a:hover{color:var(--signal)}
+.stats-grid{display:grid;padding:3.7vw var(--gutter);grid-template-columns:repeat(4,1fr);background:var(--paper);color:var(--ink)}
+.stats-grid>div{padding:0 2.6vw;border-inline-start:1px solid #0003}
+.stats-grid>div:first-child{border:0;padding-inline-start:0}
+.stat-icon,.feat-ico,.ai-feat-ico,.capicon,.ag-ico,.prov-ico,.feat-tags,.stat-desc,.stat-lbl{display:none}
+.stat-val,.stat-num{font:580 clamp(44px,5vw,96px)/1.05 var(--face);letter-spacing:-.04em}
+.stat-val em{font-size:.5em}
+.stat-label,.stat-unit{margin-top:10px;color:#544f49;font-size:16px}
+.section,.studio-section,.vshow,.purchase{padding:clamp(64px,6vw,110px) var(--gutter);border-bottom:1px solid var(--line)}
+.section-head,.vshow-head,.sec-head{margin:0 0 clamp(30px,3vw,52px);max-width:950px}
+.section-tag,.kicker,.vshow-eyebrow,.eyebrow,.spec-cat,.preset-bank-title,.dl-eyebrow,.code-bar{font:500 13px/1.4 var(--mono);color:var(--signal);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+h2,.rm-h1{font:580 clamp(36px,4.4vw,84px)/1.08 var(--face);letter-spacing:-.035em;text-wrap:balance}
+h2:lang(zh){line-height:1.2;letter-spacing:-.02em}
+.section-head p,.vshow-head p,.sec-sub,.dl-card>p,.rm-hero-sub{max-width:760px;color:var(--text-dim);line-height:1.7;font-size:clamp(16px,1.25vw,21px);margin:20px 0 0;text-wrap:pretty}
+h3,h4,.ag-name,.prov-h,.whyitem .t,.vnote-item strong{font:590 clamp(20px,1.7vw,30px)/1.23 var(--face);letter-spacing:-.01em}
+h3+p,h4+p,.vnote-item span,.whyitem .d,.ag-meta,.prov p,.ag-tools{display:block;margin-top:14px;line-height:1.65;color:var(--text-dim)}
+.ai-features,.feat-grid,.tools-grid,.agent-row,.prov-grid,.mgrid,.cap,.why,.vnote,#specs.studio-section>div:last-child{
+  display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:24px 3vw;overflow-wrap:anywhere
+}
+.ai-feat,.feat,.tool-cat,.agent-row .agent-node,.prov,.capcard,.whyitem,.vnote-item,.mcard,#specs.studio-section>div:last-child>div{border-top:1px solid var(--line);padding-block:25px 12px}
+.feat-grid,.tools-grid,.prov-grid,.cap{--cols:3}
+.purchase,.support{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.purchase .calls{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;color:var(--paper);font:560 15px/1.4 var(--face);padding:14px 20px;border:1px solid var(--line);border-radius:5px}
+.btn-main,.btn-pri{background:var(--signal);color:var(--ink);border-color:transparent}
+.btn:hover{background:var(--paper);color:var(--ink)}
+@media(max-width:1000px){
+  .ai-features,.feat-grid,.tools-grid,.agent-row,.prov-grid,.mgrid,.cap,.why,.vnote,#specs.studio-section>div:last-child{--cols:2}
+}
+@media(max-width:760px){
+  .stage h1{font-size:min(16vw,94px)}
+  .chapters{justify-content:start;gap:2px 22px;font-size:14px;padding-block:14px}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:24px;padding-block:34px}
+  .stats-grid>div{padding:0;border:0}
+  .stat-label,.stat-unit{font-size:14px;margin-top:5px}
+  .stat-val,.stat-num{font-size:40px}
+  .feat-grid,.prov-grid,.cap,.why,.vnote,#specs.studio-section>div:last-child{--cols:1;gap:12px}
+  .tools-grid{--cols:2}
+  .section,.studio-section,.vshow,.purchase{padding-block:50px}
+}
+@media(max-width:440px){.ai-features{--cols:1}.tools-grid{font-size:12px}.tools-grid h4{font-size:17px}}
+
+[dir=rtl] .stage{direction:ltr}
+[dir=rtl] .intro p{direction:rtl;text-align:left}
+.resources{display:flex;flex-basis:100%;gap:25px;color:var(--text-dim);font-size:15px}
+.resources a:hover{color:var(--signal)}
