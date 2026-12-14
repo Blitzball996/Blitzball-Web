@@ -52,6 +52,7 @@
 
     <button class="auth-btn" id="submit">登录</button>
     <div class="msg" id="msg" role="status"></div>
+    <button type="button" id="resend" hidden>重新发送验证邮件</button>
 
     <div class="auth-foot">
       <span id="toggle-q">还没有账号？</span> <button type="button" id="toggle">注册</button><br>
@@ -86,6 +87,23 @@
   function t(k){return T[lang][k]||k;}
   function $(id){return document.getElementById(id);}
   function msg(text,ok){var m=$('msg');m.textContent=text;m.className='msg '+(ok?'ok':'err');}
+  var retryAt=0;
+  function updateRetry(){
+    var seconds=Math.max(0,Math.ceil((retryAt-Date.now())/1000));
+    $('resend').disabled=seconds>0||$('submit').disabled;
+    $('resend').textContent=(lang==='zh'?'重新发送验证邮件':'Resend verification email')+(seconds?' ('+seconds+'s)':'');
+  }
+  function offerRetry(wait){
+    retryAt=Date.now()+wait*1000;
+    $('resend').hidden=false;
+    updateRetry();
+  }
+  setInterval(function(){if(!$('resend').hidden)updateRetry();},1000);
+  $('resend').onclick=function(){
+    if(Date.now()<retryAt||$('submit').disabled)return;
+    mode='register';render();$('submit').click();
+  };
+  $('f-email').oninput=function(){$('resend').hidden=true;};
   function render(){
     $('title').textContent=mode==='login'?t('login'):t('register');
     $('subtitle').textContent=mode==='login'?t('sub_login'):t('sub_reg');
@@ -100,7 +118,7 @@
     document.documentElement.lang=lang;
   }
   $('langTog').onclick=function(){lang=lang==='zh'?'en':'zh';localStorage.setItem('bb_lang',lang);render();};
-  $('toggle').onclick=function(){mode=mode==='login'?'register':'login';$('msg').className='msg';render();};
+  $('toggle').onclick=function(){$('resend').hidden=true;mode=mode==='login'?'register':'login';$('msg').className='msg';render();};
 
   // ---- GeeTest captcha (only if backend has it configured) ----
   var capObj=null, capEnabled=false;
@@ -123,12 +141,19 @@
     fetch(API+path,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(res){return res.json().catch(function(){return{};}).then(function(d){return{res:res,d:d};});})
       .then(function(o){
-        if(o.res.ok){
+        if(o.res.ok&&o.d.ok===true){
           if(mode==='login'){ location.href='account.html'; }
-          else { msg(t('reg_ok'),true); mode='login'; render(); }
+          else { msg(t('reg_ok'),true); mode='login'; render();offerRetry(60); }
         } else {
-          if(o.d.error==='EMAIL_UNAVAILABLE'||o.d.error==='VERIFICATION_EMAIL_FAILED'){
-            msg(lang==='zh'?'验证邮件未能发送，请稍后用相同邮箱和密码重新注册以重试发送；若仍失败，请联系支持。':'Verification email could not be sent. Retry registration with the same email and password later, or contact support.');
+          if(o.d.error==='EMAIL_NOT_VERIFIED')offerRetry(0);
+          if(o.d.error==='EMAIL_UNAVAILABLE'){
+            $('resend').hidden=true;
+            msg(lang==='zh'?'网站邮件服务暂不可用，请稍后重试。':'Email service unavailable. Try again later.');
+            return;
+          }
+          if(o.d.error==='VERIFICATION_EMAIL_FAILED'){
+            offerRetry(30);
+            msg(lang==='zh'?'验证邮件未能发送，30 秒后可以重试。':'Email could not be sent. Try again in 30 seconds.');
             return;
           }
           var map={BAD_CREDENTIALS:'bad_cred',EMAIL_NOT_VERIFIED:'not_verified',EMAIL_TAKEN:'taken',BAD_EMAIL:'bad_email',WEAK_PASSWORD:'weakpw',CAPTCHA_FAILED:'cap_fail'};
