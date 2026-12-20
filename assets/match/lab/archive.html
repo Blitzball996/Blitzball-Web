@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BlitzModel · 全场轨迹回放</title>
+<link rel="icon" href="../../../logo.png">
+<style>
+@font-face{font-family:Inter;src:url('../../fonts/inter-tight.woff2') format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}html{color-scheme:dark;background:#101010;color:#f6f5f0;--orange:#ff601e;--edge:clamp(12px,2.2vw,36px);font:500 14px/1.3 Inter,"Microsoft YaHei",sans-serif}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+header,footer{background:#101010;padding:13px var(--edge)}
+header,.score,.brand,.team,.tools,.clock,.status,.events{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;border-bottom:1px solid #ffffff1c}
+.brand{font-size:clamp(18px,1.65vw,27px);font-weight:670;letter-spacing:-.04em;gap:8px}
+.brand b{color:var(--orange)}
+.brand small{color:#bbb9b3;font:11px Consolas,monospace;letter-spacing:.09em}
+.score{gap:20px}
+.team{font-weight:550;gap:8px}
+.team i{width:8px;display:block;height:20px;transform:skewX(-14deg);background:#4695ff}
+.team:last-child i{background:var(--orange)}
+#result{font:650 clamp(18px,1.55vw,30px)/1.1 Inter,Arial,sans-serif;min-width:4em;text-align:center;font-variant-numeric:tabular-nums}
+time,.mono{font:500 16px/1.3 Consolas,monospace;font-variant-numeric:tabular-nums}
+#half{color:var(--orange);font-size:13px}
+main{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse,#1e4935,#0a1c17)}
+canvas{display:block;width:100%;height:100%}
+#notice{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#ffdda9}
+#notice:empty{display:none}
+footer{border-top:1px solid #ffffff20;display:grid;gap:9px}
+.status{justify-content:space-between;min-height:18px}
+.status small{color:#b3b4b1;font-size:12px}
+#event{font-size:14px;font-weight:550}
+#event.goal{color:#ff975c}
+.controls{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.tools{justify-content:flex-end;gap:8px}
+button,select{background:#202120;color:inherit;font:inherit;cursor:pointer;border-radius:5px;border:1px solid #ffffff37;padding:8px 12px;min-height:38px}
+button:hover,select:hover{border-color:#fff9}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+button[aria-pressed=true]{color:#ff9c6c;border-color:#ff784c}
+#play{border:0;background:var(--orange);color:#0f0f0f;font-weight:650;padding-inline:20px}
+#play:hover{background:#ff824b}
+#goals{max-width:40vw;width:clamp(110px,19vw,192px);min-width:0}
+@media(max-width:380px){#goals{width:85px}.events,.tools{width:100%}.events button,.tools button,#play{padding-inline:7px}}
+.track{position:relative;height:23px}
+#marks{position:absolute;inset:0 8px;pointer-events:none}
+#marks i{position:absolute;width:2px;height:7px;background:#4695ff;top:0}
+#marks i.away{top:auto;bottom:0;background:#ff763d}
+#seek{appearance:none;position:absolute;inset:0;width:100%;margin:0;cursor:pointer;background:transparent}
+#seek::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--orange) var(--p,0%),#ffffff42 var(--p,0%))}
+#seek::-webkit-slider-thumb{appearance:none;box-shadow:0 0 4px #0009;width:15px;height:15px;border-radius:50%;background:white;margin-top:-5.5px}
+#seek::-moz-range-track{height:4px;background:#fff4}#seek::-moz-range-progress{background:var(--orange)}
+@media(max-width:850px){button,select{padding-inline:8px}header,footer{padding-block:10px}.brand small,.status small{display:none}.controls{gap:7px}.score{gap:10px}}
+@media(max-width:630px){.brand{display:none}.controls{flex-wrap:wrap}.events,.tools{gap:6px;flex-grow:1}.tools{justify-content:flex-start}.events>*{flex-grow:1}.tools>*{flex-grow:1}button,select{font-size:13px}#goals{max-width:60vw}.status{font-size:11px}.status .mono{font-size:12px}}
+@media(max-height:490px){header,footer{padding-block:5px}button,select{font-size:12px;min-height:30px;padding:5px 8px}footer{gap:2px}.status{display:none}.track{height:19px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span>BlitzModel<b>.</b></span><small>90 MIN / 25 HZ</small></div>
+<div class="score"><span class="team"><i></i>蓝队</span><strong id="result">0 – 0</strong><span class="team">橙队<i></i></span></div>
+<div class="clock"><span id="half">上半场</span><time id="clock">00:00</time></div>
+</header>
+<main><canvas aria-label="105 米 × 68 米物理模拟全场位置与球路"></canvas><div id="notice" role="status">正在读取 90 分钟比赛轨迹…</div></main>
+<footer>
+<div class="status"><span id="event">全场物理轨迹回放</span><small>球员编号代表场上位置 · 每次训练重置后从新位置继续</small><span class="mono" id="segment"></span></div>
+<div class="track"><input id="seek" type="range" min="0" max="0" step=".04" value="0" aria-label="比赛时间"><div id="marks"></div></div>
+<div class="controls">
+<div class="events"><button id="play">暂停</button><button id="prev">上一球</button><button id="next">下一球</button><select id="goals" aria-label="跳转进球、扑救、出界和击中门框"><option value="">关键回看</option><optgroup label="进球" id="scores"></optgroup></select></div>
+<div class="tools"><button id="half1">上半场</button><button id="half2">下半场</button><button id="tail" aria-pressed="true">球路</button><select id="rate" aria-label="回放速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option>2</option><option>4</option><option>8</option><option>16</option><option>32</option><option>64</option></select></div>
+</div>
+</footer>
+<script src="j18-archive.js"></script>
+</body>
+</html>

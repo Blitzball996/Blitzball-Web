@@ -65,6 +65,9 @@ em{font-style:normal}
 .catalog a:hover,.bb-lang-item:hover,.bb-lang-item.active{background:#ffffff0d}
 .site-header nav a:hover,.site-header summary:hover,.account-link:hover,.site-footer a:not(.wordmark):hover,.site-header nav [aria-current]{color:var(--signal)}
 .nav-actions{gap:clamp(18px,1.8vw,32px)}
+.site-header .sim-link::before{content:"";display:inline-block;background:var(--signal);width:6px;height:6px;border-radius:50%;vertical-align:middle;margin-right:7px}
+@media(max-width:1080px){.site-header .sim-link::before{display:none}}
+@media(min-width:1081px) and (max-width:1300px){.site-header nav{gap:1.2vw;font-size:14px}}
 .download-link{color:var(--ink);background:var(--paper);border-radius:5px;gap:14px;padding:11px 18px;font-size:14px;font-weight:620;transition:background .2s}
 .download-link:hover{background:var(--signal)}
 .bb-lang-switcher{position:relative}
@@ -83,7 +86,7 @@ em{font-style:normal}
   :root{--bar:68px}
   .site-header nav{display:none;background:#101010;position:absolute;inset:100% 0 auto;max-height:calc(100dvh - var(--bar));padding:12px var(--edge) 28px;overflow:auto;border-bottom:1px solid var(--line)}
   .site-header.expanded nav{display:block;box-shadow:0 24px 64px #0008}
-  .site-header nav>a,.site-header summary{display:flex;justify-content:space-between;padding:13px 0;font-size:19px;border-bottom:1px solid var(--line)}
+  .site-header nav>a,.site-header .menu-account,.site-header summary{display:flex;justify-content:space-between;padding:13px 0;font-size:19px;border-bottom:1px solid var(--line)}
   .catalog>div{position:static;border:0;box-shadow:none;margin-block:8px}
   .menu-toggle{display:grid;align-content:center;gap:6px;width:30px;height:42px;justify-content:center}
   .menu-toggle span{position:absolute;clip-path:inset(50%)}

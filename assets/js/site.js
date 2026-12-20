@@ -17,7 +17,7 @@
     ar: ['المنتجات','الأسعار','بوابة API','المدونة','الحساب','تنزيل','اتصل بنا','الشروط','الخصوصية','الاسترداد','تحكم عن بعد','القائمة']
   };
   const mark = '<a href="index.html" class="wordmark" dir="ltr">Blitzball Labs</a>';
-  const products = '<a href="blitz.html">Blitz DAW</a><a href="blitzcode.html">BlitzCode</a><a href="gateway.html">blitz.mom</a>';
+  const products = '<a href="blitz.html">Blitz DAW</a><a href="blitzcode.html">BlitzCode</a><a href="gateway.html">blitz.mom</a><a href="blitzmodel.html">BlitzModel</a>';
   const icon = path => '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="'+path+'"/></svg>';
   const label = i => '<span data-label="'+i+'">'+labels.en[i]+'</span>';
   header.innerHTML = `
@@ -27,6 +27,7 @@
         <summary>${label(0)} ${icon('M6 9l6 6 6-6')}</summary>
         <div>${products}<a href="blitzcode-mobile.html">${label(10)}</a></div>
       </details>
+      <a href="index.html#games" class="sim-link">Simulation lab</a>
       <a href="pricing.html">${label(1)}</a>
       <a href="gateway.html">${label(2)}</a>
       <a href="blog.html">${label(3)}</a>
@@ -40,7 +41,7 @@
   footer.innerHTML = `
     <div class="foot-upper">
       ${mark}
-      <div>${products}</div>
+      <div>${products}<a class="sim-link" href="index.html#games">Simulation lab</a></div>
       <div><a href="pricing.html">${label(1)}</a><a href="download.html">${label(5)}</a><a href="blitzcode-mobile.html">${label(10)}</a></div>
       <div><a href="blog.html">${label(3)}</a><a href="https://github.com/Blitzball996">GitHub ↗</a><a href="mailto:929115409@qq.com">${label(6)} ↗</a></div>
     </div>
@@ -50,6 +51,12 @@
   function localize() {
     const zh = document.documentElement.lang === 'zh';
     const words = labels[document.documentElement.lang] || labels.en;
+    const lab = header.querySelector('.sim-link');
+    lab.href = document.getElementById('game-studio') ? '#games' : 'index.html#games';
+    lab.textContent = ({zh:'模拟实验室',ja:'シミュレーション',ko:'실험실',de:'Simulationen',ru:'Симуляции',it:'Simulazioni',fr:'Simulations',es:'Simulaciones',pt:'Simulações'})[document.documentElement.lang] || 'Simulation lab';
+    const footLab = footer.querySelector('.sim-link');
+    footLab.textContent = lab.textContent;
+    footLab.href = lab.getAttribute('href');
     const access = {
       previous: ['Previous artwork','上一幅作品'], next: ['Next artwork','下一幅作品'],
       dismiss: ['Close','关闭'], screening: ['Product demos','产品演示']
@@ -67,7 +74,7 @@
   localize();
   new MutationObserver(localize).observe(document.documentElement, {attributeFilter:['lang']});
   header.querySelectorAll('nav a').forEach(a => {
-    if (a.pathname === location.pathname) a.setAttribute('aria-current','page');
+    if (!a.hash && a.pathname === location.pathname) a.setAttribute('aria-current','page');
   });
 
   const catalog = header.querySelector('details');

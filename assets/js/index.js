@@ -3,15 +3,24 @@
   const counter = document.querySelector('.counter');
   const caption = document.querySelector('.scene-title');
   const works = document.querySelectorAll('.works > a');
-  let scene = 0;
+  let scene = -1;
+  const match = document.querySelector('#match');
 
   function change(delta) {
-    scene = (scene + delta + plates.length) % plates.length;
+    if (match.classList.contains('expanded')) return;
+    const count = plates.length + 1;
+    scene = (scene + 1 + delta + count) % count - 1;
+    const playing = scene === -1;
+    match.hidden = !playing;
+    cover.classList.toggle('showing-match', playing);
+    cover.querySelector('.intro').hidden = listen.hidden = playing;
+    if (playing) audio.pause();
+    window.dispatchEvent(new Event('matchvisibility'));
     plates.forEach((el, i) => el.classList.toggle('current', i === scene));
-    caption.href = works[scene].href;
-    caption.textContent = works[scene].querySelector('h3').textContent;
-    counter.firstElementChild.textContent = String(scene + 1).padStart(2,'0');
-    counter.style.setProperty('--position', scene * 100 + '%');
+    caption.href = works[playing ? plates.length : scene].href;
+    caption.textContent = works[playing ? plates.length : scene].querySelector('h3').textContent;
+    counter.firstElementChild.textContent = String(scene + 2).padStart(2,'0');
+    counter.style.setProperty('--position', (scene + 1) * 100 + '%');
   }
   document.querySelector('#previous').onclick = () => change(-1);
   document.querySelector('#next').onclick = () => change(1);
@@ -20,6 +29,20 @@
     if (e.key === 'ArrowRight') change(1);
   });
   const cover = document.querySelector('.cover');
+  // Static double-click preview cannot import browser modules. Keep a labelled poster.
+  if (location.protocol === 'file:') {
+    match.querySelector('.feed').dataset.bm = 'still';
+    match.querySelector('.view-tools').hidden = true;
+    match.querySelector('.score').hidden = match.querySelector('time').hidden = true;
+    const preview = mode => {
+      match.dataset.mode = mode;
+      match.querySelector('.match-copy p').dataset.bm = mode+'Copy';
+      match.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.mode === mode)));
+      window.refreshModelCopy?.();
+    };
+    match.querySelectorAll('.modes button').forEach(b => b.onclick=()=>preview(b.dataset.mode));
+    preview(location.hash==='#physics'?'physics':'animation');
+  }
   let start;
   cover.addEventListener('touchstart', e => start = e.touches[0], {passive:true});
   cover.addEventListener('touchend', e => {
@@ -32,6 +55,9 @@
 
   const audio = cover.querySelector('audio');
   const listen = cover.querySelector('.listen');
+  window.addEventListener('hashchange', () => {
+    if (/^#(animation|physics)$/.test(location.hash) && scene !== -1) change(-1 - scene);
+  });
   audio.volume = .6;
   listen.onclick = () => {
     if (audio.paused) audio.play().catch(() => listen.setAttribute('aria-pressed','false'));

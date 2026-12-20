@@ -1,0 +1,4 @@
+# Preserve exact replay payloads on Windows and Linux checkouts.
+*.bin binary
+*.jpg binary
+*.woff2 binary

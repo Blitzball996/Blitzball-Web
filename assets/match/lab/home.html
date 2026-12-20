@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>BlitzModel · 训练总览</title>
+<link rel="icon" type="image/png" href="../../../logo.png">
+<link rel="stylesheet" href="home.css">
+<script src="home.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">BlitzModel <i></i> Training</div>
+    <h1><span data-copy="title">训练总览</span><b>.</b></h1>
+    <div class="stamp"><span id="connection" role="status">读取中</span><time id="stamp"></time></div>
+    <button type="button" id="watch" disabled>
+      <svg viewBox="0 0 16 16" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M2 1v14l12-7z"/></svg>
+      <span data-copy="watch">观看物理模拟</span>
+    </button>
+    <aside id="scoreboard" hidden>
+      <span id="source"></span>
+      <div class="score"><em></em><strong id="score"></strong><em></em></div>
+      <span id="clock"></span>
+    </aside>
+  </header>
+  <section class="numbers">
+    <article>
+      <div class="headline">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="4" width="24" height="18" rx="1"/><path d="M13 4v18M1 10h4v6H1m24-6h-4v6h4"/><circle cx="13" cy="13" r="3"/></svg>
+        <h2 data-copy="tactics">战术对抗</h2>
+        <span class="flag" id="brain"></span>
+      </div>
+      <div class="key"><strong id="games">—</strong> <small data-copy="games">场</small></div>
+      <p><span data-copy="rounds">累计训练轮数</span> <b id="round"></b></p>
+    </article>
+    <article>
+      <div class="headline">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="16" cy="4" r="2.5"/><path d="m5 13 3-5 5 1 4 4h5M14 9l-4 7 6 2v6m-4-12-6 8H2"/><circle cx="22.5" cy="21" r="2.5"/></svg>
+        <h2 data-copy="moving">迎球训练</h2>
+        <span class="flag" id="body"></span>
+      </div>
+      <div class="key"><strong id="episodes">—</strong> <small data-copy="attempts">次试踢</small></div>
+      <p><span data-copy="generation">训练代数</span> <b id="generation"></b></p>
+    </article>
+    <article>
+      <div class="headline">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><path d="m13 1 10.5 6v12L13 25 2.5 19V7zM2.5 7 13 13l10.5-6M13 13v12M8 4l10 6.2"/></svg>
+        <h2 data-copy="fusion">物理实战</h2>
+        <span class="flag" id="match"></span>
+      </div>
+      <div class="key"><strong id="contacts">—</strong> <small data-copy="contacts">次触球</small></div>
+      <p><span data-copy="falls">倒地</span> <b id="falls"></b> <i>/</i> <span data-copy="rise">自主起身</span> <b id="standUps"></b></p>
+    </article>
+  </section>
+  <section class="archive">
+    <div class="head">
+      <h2 data-copy="replays">物理比赛回看</h2>
+      <span data-copy="history" id="hint">折线显示两队比分变化</span>
+    </div>
+    <div id="games-list"></div>
+    <p id="offline" hidden data-copy="offline">历史录像需要连接训练片段服务。当前可观看内置物理回放。</p>
+  </section>
+</main>
+</body>
+</html>

@@ -10,6 +10,22 @@ The site ships as static HTML. Shared navigation and typography live in `assets/
 
 BlitzCode uses `blitzcode.html` and `blitzcode-mobile.html`. Legacy URLs redirect with the original query string and fragment. Pricing and downloads accept both `?p=blitzcode` and `?p=closecrab`. The internal product key, license prefixes, existing GitHub artifacts and translation filenames remain compatible with earlier releases.
 
+## Simulation lab
+
+[Open all 24 projects](index.html#games). The studio lives in `assets/js/studio.js` and `assets/css/studio.css`. Each project has a direct URL such as `index.html#game-arena`, `index.html#game-cups` or `index.html#game-home`. The gallery loads stills. Only the selected simulation and its requested recordings are mounted. The homepage renderer pauses when the studio opens.
+
+The public browser build includes small inference parameters for interactive demonstrations and tactics data for playback. Do not place private checkpoints, training archives or credentials in the site tree.
+
+Serve the site through HTTP on the same origin. Include the entire `assets/match/lab/` tree and the neighbouring `physics.js` and `physics-replay.bin` assets. The full dataset is about 155 MiB and is split into files. Do not concatenate the replay pieces. Use a modern WebGL 2 browser with DecompressionStream. The studio shell follows the site locale. Some legacy training interfaces are in Chinese.
+
+The 22 full football replays, 106 rounds of short matches, prepared 3D scenarios, 90-minute tactical replay, robot playground, cup game, docking and transfer experiments work with static hosting. The read-only inventory and 3D history are optional additions described in the sibling backend's `deploy/blitzmodel.md`. The training overview shows a dated snapshot when disconnected.
+
+## BlitzModel
+
+[Model overview](blitzmodel.html) explains the shared architecture and shows 71 precomputed eight-step trajectories from the reference checkpoint. [The homepage](index.html) runs the 11-a-side animation locally. Its physics mode displays recent anonymous MuJoCo training segments when available. The two football simulations are independent of the three-branch reference model.
+
+Use HTTP to load ES modules and trajectory data. With Python installed, run `python -m http.server 8080 --bind 127.0.0.1` here for the static site. Open `http://127.0.0.1:8080/#animation` or `http://127.0.0.1:8080/#physics`. A static server has no match API and uses the included replay. To test a live source, use the sibling backend's `deploy/blitzmodel.md` and local preview command. Do not publish the private training data. Keep the animation licence and physics asset beside the modules when deploying.
+
 ## English
 
 Official company website for **Blitzball Labs** — showcasing our AI-powered products (Blitz DAW, BlitzCode AI Assistant), customer accounts, pricing, legal pages, and blog.

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BlitzModel · 绿茵实验场</title><link rel="icon" href="../../../logo.png"><style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#0a0d17;color:white;font:14px/1.4 'Microsoft YaHei UI','PingFang SC',sans-serif;font-variant-numeric:tabular-nums}
+button{cursor:pointer;background:#1a2033;border:1px solid #ffffff15;color:inherit;font:inherit;font-weight:600;padding:9px 15px;border-radius:9px;white-space:nowrap;transition:background .18s,transform .18s}button:hover{background-color:#333d59}button:active{transform:scale(.97)}button:focus-visible{outline:2px solid #dbff55}button:disabled{opacity:.4;cursor:default}button[hidden]{display:none}
+main{height:100vh;height:100dvh;min-height:430px;display:flex;flex-direction:column;isolation:isolate}header,footer{background:#101323;padding:0 2.3vw;position:relative}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292c3d;flex:none}
+.word{display:flex;gap:10px;align-items:center;font:bold italic 21px/.96 Arial;letter-spacing:-.8px}
+.word span{font-weight:400}.word small{display:block;font:800 9px/1.1 Arial;color:#b3b8d2;letter-spacing:3.5px;margin-top:6px}.word img{width:37px;height:37px}
+.board{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;z-index:1;filter:drop-shadow(0 4px 8px #05071350)}
+.team{width:116px;height:42px;display:grid;place-items:center;font-size:17px;font-weight:900;letter-spacing:3px;line-height:1}
+.bl{background:linear-gradient(110deg,#1341e2,#297aff)}.or{background:linear-gradient(110deg,#ff7131,#ef3d10)}.team:first-child{clip-path:polygon(0 0,100% 0,100% 100%,13% 100%);padding-left:8px}.team:last-child{clip-path:polygon(0 0,100% 0,87% 100%,0 100%);padding-right:8px}
+#score{font:900 28px/42px Arial;letter-spacing:2px;text-align:center;color:#101323;background:white;min-width:102px;padding:0 8px}.headActions,.buttons,.cams,.timeline,.slug,#report{display:flex;align-items:center;gap:8px}
+#archive,#next,#play{background:#dbff55;color:#111424}#archive:hover,#next:hover,#play:hover{background:#eeffa2}
+#total{font:700 13px Arial;padding-left:4px}#report{background:transparent;border:0;color:#e2e6ff}#report i,#tactics i{width:7px;height:7px;background:var(--light,#dbff55);border-radius:10px;display:inline-block}
+#field{flex:1;position:relative;min-height:0;overflow:hidden;isolation:isolate;background:#101523}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:crosshair}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:#c2cadc;letter-spacing:3px;pointer-events:none}
+.slug,.cams,#ticker,#tactics,#inspect,#coach{position:absolute;z-index:3;box-shadow:0 5px 24px #05112036;color:white;background:#0b1023ed;border:1px solid #ffffff26;border-radius:10px}
+.slug,.cams{top:18px;left:2.3vw;margin:0;font-size:13px;min-height:39px;padding:5px 12px}.slug b{color:#dbff55;font-weight:700}.slug span{color:#f7f7ff}
+.cams{left:auto;right:2.3vw;gap:1px;padding:3px}.cams button{padding:6px 13px;border:0;border-radius:7px;background:transparent;color:#d5d9ee}.cams button:hover{color:white}.cams .on,.buttons .on{color:#151728;background:#fff}
+#tactics{left:2.3vw;top:69px;padding:9px 13px;font-size:12px;display:grid;gap:5px;color:#e8ecff}
+#tactics i{background:#398bff;margin-right:9px}#tactics div+div i{background:#ff6a36}
+#ticker{bottom:20px;left:2.3vw;display:flex;align-items:center;gap:12px;padding:12px 17px;border-left:4px solid var(--team,#4288ff);pointer-events:none;max-width:50%}
+#who,#what{font-weight:700}#why{color:#bcc5dd;font-size:13px;border-left:1px solid #ffffff30;padding-left:12px}
+#inspect{display:flex;right:2.3vw;bottom:20px;align-items:center;gap:16px;padding:12px 16px;white-space:nowrap;text-align:left;font-size:12px}
+#inspect:hover{border-color:white}#number{display:grid;place-items:center;font:italic 900 22px Arial;min-width:38px;height:40px;clip-path:polygon(14% 0,100% 0,86% 100%,0 100%);background:var(--team)}
+#role,label{color:#ccd3eb;font-weight:400}#action{font-size:14px}#run{font:600 12px/1.55 Arial;color:#f4f6ff;min-width:65px}
+.gauge{width:80px}.gauge label{display:flex;justify-content:space-between;gap:8px}.gauge label span{color:white;font-family:Arial;font-weight:700}.gauge div{height:5px;background:#535670;border-radius:3px;margin-top:6px;overflow:hidden}.gauge i{display:block;height:100%;background:#dbff55}.gauge+.gauge i{background:#68e6ff}
+#flag{position:absolute;z-index:2;transform:translate(-50%,-100%);font:bold 11px Arial;color:white;background:#101323dd;border-radius:6px;padding:4px 6px;pointer-events:none}
+#flash{position:absolute;z-index:4;top:24%;left:50%;transform:translateX(-50%) skew(-9deg);background:#dbff55;padding:10px 26px;color:#101323;font-size:clamp(20px,3vw,48px);font-weight:1000;pointer-events:none;white-space:nowrap}
+#flash:empty,#coach:empty,#flag:empty{display:none}#coach{bottom:103px;right:2.3vw;padding:8px 11px;font-size:12px;color:#dbff55;pointer-events:none}
+footer{flex:none;padding-top:9px;padding-bottom:15px}.timeline{font:600 12px Arial;color:#adb5cc;gap:15px;margin-bottom:9px}.timeline span:first-child{color:white}
+.seek{flex:1;height:24px;position:relative;display:flex;align-items:center}.seek input{margin:0;width:100%;appearance:none;border:none;background:linear-gradient(to right,#dbff55 var(--value,0%),#434861 var(--value,0%));height:5px;border-radius:7px;cursor:pointer}
+input::-webkit-slider-thumb{appearance:none;border:2px solid #101323;background:white;width:15px;height:15px;border-radius:50%}
+#ticks{position:absolute;left:6px;right:6px;top:0;height:5px;pointer-events:none}#ticks i{width:3px;height:5px;position:absolute;background:#8993ae;border-radius:2px}#ticks i.goal{background:#dbff55;height:7px;width:5px}
+.buttons{gap:7px}.buttons button{padding:8px 14px;font-size:13px;height:38px}.buttons .fill{flex:1}.buttons #play{width:44px;padding:6px;align-items:center;display:flex;justify-content:center}.buttons #rate{min-width:60px}#play svg{width:20px;height:20px}
+@media(max-width:1050px){#why{display:none}.word{font-size:16px}.word small{font-size:7px;letter-spacing:2.5px}.team{width:88px}.headActions{gap:3px}.headActions button,.buttons button{padding:7px 10px;font-size:12px}.buttons{gap:5px}.headActions #report{padding:6px}#run{display:none}}
+@media(max-width:850px){#report i,.word>div{display:none}.headActions #report{font-size:11px}header{height:55px}.team{width:67px;font-size:14px;height:34px}#score{min-width:68px;font-size:21px;line-height:34px}.board{left:40%}.buttons{flex-wrap:wrap}.buttons button{font-size:12px;height:32px;padding:5px 8px}.buttons .fill{display:none}.gauge{width:67px}#inspect{gap:10px;padding:8px}#who,#what{font-size:12px}.slug,.cams{top:8px;font-size:12px;min-height:33px}.cams button{padding:4px 8px}#tactics{top:50px}#inspect,#ticker{bottom:10px}footer{padding:4px 2vw 8px}.timeline{margin-bottom:3px}}
+@media(max-width:620px){header{height:92px;align-items:flex-start;padding:10px 12px}.board{left:50%;top:51px}.word>div{display:block}.word img{width:30px;height:30px}.headActions #report{font-size:12px}#total{font-size:11px}.headActions button{padding:7px}.slug{left:7px;padding:4px 7px;min-height:30px;font-size:11px;gap:5px}.cams{right:7px;min-height:30px}.cams button{font-size:11px;padding:4px 6px}#tactics{left:7px;top:45px;padding:6px 8px;font-size:10px;gap:1px}#tactics i{width:5px;height:5px;margin-right:5px}
+#ticker{left:7px;bottom:72px;padding:6px 8px;max-width:96%;gap:8px}#inspect{left:7px;right:7px;bottom:7px;justify-content:space-around;gap:6px;font-size:11px}#number{min-width:31px;height:34px;font-size:17px}#action{font-size:12px}#coach{bottom:114px;right:8px;font-size:10px}.buttons{justify-content:center}.buttons button{padding:5px 8px;flex:1}.buttons #rate{min-width:36px}#play{flex:0 0 46px}.word{font-size:14px;gap:6px}.word small{letter-spacing:1.7px}}
+@media(max-height:540px) and (orientation:landscape){main{min-height:310px}header{height:45px}.word img{width:30px;height:30px}.team{height:29px;font-size:13px}#score{line-height:29px}.timeline{height:18px}#tactics{display:none}#inspect,#ticker{transform:scale(.8);transform-origin:bottom right}#ticker{transform-origin:bottom left}.slug,.cams{transform:scale(.85);transform-origin:top right}.slug{transform-origin:top left}}
+#tactics #blue{color:#c2d6ff}#tactics div:nth-child(2) i{background:#398bff}#training{color:#dbff55}#fps{font:600 11px Arial;letter-spacing:1px;color:#bac3dc}#grades{background:#333d59}#inspect{min-width:390px}@media(max-width:710px){#inspect{min-width:0}.buttons{flex-wrap:wrap}}
+#telemetry{position:absolute;right:2.3vw;top:68px;z-index:2;padding:9px 13px;border-radius:9px;background:#101323de;color:#eeeefa;line-height:1.68;font-size:12px;pointer-events:none}#contact{color:#dbff55}#terrain{color:#c9cfe5;font-size:11px}.buttons{flex-wrap:wrap;gap:5px}.buttons button{padding:7px 12px}#tactics{pointer-events:none}.buttons #grades{background:#303b59}footer{padding-bottom:10px}#fps:empty{display:none}
+@media(max-width:1420px){.buttons button{padding:6px 8px;font-size:12px}}@media(max-width:1140px){.buttons .fill{display:none}.buttons{justify-content:center}.buttons button{flex:1;height:31px;padding:4px 7px}}@media(max-width:850px){#telemetry{top:49px}#inspect{min-width:0}#ticker{max-width:40%}}
+@media(max-width:620px){#telemetry{top:45px;right:7px;font-size:10px;padding:5px 8px}#terrain{display:none}#ticker{max-width:90%}.buttons button{height:30px;font-size:11px;padding:4px 6px}.buttons{gap:4px}.word small{letter-spacing:1px}#role{font-size:10px}#inspect{gap:3px}#why{display:none}#tactics{font-size:10px}#fps{font-size:9px}}
+#score{white-space:nowrap;flex:none}.board{width:max-content}.board .team{flex:none}@media(max-width:620px){.board{top:48px}#score{line-height:34px;min-width:78px;font-size:19px}.slug{max-width:calc(100% - 135px);white-space:nowrap;overflow:hidden}.slug span{min-width:0;overflow:hidden;text-overflow:ellipsis}.slug b{flex:none}}
+
+.buttons{flex-wrap:wrap;gap:5px;justify-content:center}.buttons button{padding:6px 9px;font-size:12px;white-space:nowrap}
+#touchBtn,#raceBtn,#lineBtn{background:#203959;color:#c9ecff}#touchBtn:disabled{opacity:.46}#fullBtn{background:#dbff55;color:#132213;font-weight:800}
+#refnote{font-size:11px;color:#b6c6d9}
+#lineDialog{font:14px/1.65 "Microsoft YaHei",sans-serif;color:#e8f1ff;background:#121a30;padding:24px;border-radius:14px;border:1px solid #37445d;width:min(470px,94vw);max-height:94dvh}
+#lineDialog::backdrop{background:#06081599}#lineDialog small{letter-spacing:1.5px;color:#dbff55}#lineDialog form{float:right}#lineDialog p{color:#b6c6d9;font-size:13px}#lineDialog h2{margin:8px 0}
+#lineDialog section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#lineDialog button{padding:10px;border-radius:7px;background:#233452;color:white;border:0;cursor:pointer}#lineDialog button:hover{background:#384d6f}
+@media(max-width:1600px){.buttons .fill{display:none}.buttons button{font-size:12px;padding:5px 7px;height:30px;flex:0 1 auto}}
+@media(max-width:660px){.buttons{gap:4px}.buttons button{font-size:11px;height:28px;padding:4px 6px}#refnote{display:none}}
+
+#manageBtn{background:#754de6;color:white}.team{letter-spacing:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-inline:6px}.team[title]{font-size:14px}
+#game,#role,#action,#who,#blue,#orange{overflow:hidden;max-width:240px;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:680px){.team[title]{font-size:11px;max-width:105px}#game,#role,#action,#who,#blue,#orange{max-width:138px}#score{font-size:18px}.board{max-width:98%}.buttons{gap:4px}#tactics{max-width:48%}.buttons button{padding:4px 6px}}
+
+#keeperDialog{font:14px/1.65 "Microsoft YaHei",sans-serif;color:#e8f1ff;background:#121a30;padding:24px;border-radius:14px;border:1px solid #37445d;width:min(470px,94vw);max-height:94dvh}
+#keeperDialog::backdrop{background:#06081599}#keeperDialog small{letter-spacing:1.5px;color:#dbff55}#keeperDialog form{float:right}#keeperDialog p{color:#b6c6d9;font-size:13px}#keeperDialog h2{margin:8px 0}
+#keeperDialog section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#keeperDialog button{padding:10px;border-radius:7px;background:#233452;color:white;border:0;cursor:pointer}#keeperDialog button:hover{background:#384d6f}
+
+#keeperBtn{background:#203959;color:#b9edff}#benchBtn{background:#2e3955}@media(min-width:1550px){.buttons button{padding:6px 7px}}
+#field #flash{top:12%;font-size:clamp(13px,1.8vw,26px);padding:7px 16px;border-radius:4px;max-width:75vw;text-align:center}
+#field.detailView #flash{top:6%;font-size:clamp(13px,1.28vw,22px)}#field.detailView #flag{display:none}
+@media(max-width:800px){#field #flash,#field.detailView #flash{top:26%;padding:5px 10px;font-size:13px}}
+#face7{flex:0 0 48px;height:48px;overflow:hidden;border-radius:9px;background:#25355a}
+#traits7{font-size:11px;color:#dbff55;line-height:1.5}
+#field #inspect{gap:11px;padding:9px 13px}
+#field #number{min-width:30px;height:32px;font-size:18px}
+#flag{white-space:nowrap;font-weight:600;font-family:"Microsoft YaHei UI",sans-serif;max-width:175px;overflow:hidden;text-overflow:ellipsis}
+#labOpen{font:inherit;color:#dbff55;cursor:pointer;background:none;text-align:left;border:0;padding:1px 0 5px;border-bottom:1px solid #ffffff24}
+#labOpen:hover{text-decoration:underline}
+#lab7{width:min(600px,94vw);max-height:92vh;overflow:auto;background:#10162a;color:#f6f9ff;border:1px solid #45516a;border-radius:16px;padding:24px;text-align:left;font-size:14px}
+#slots9{display:grid;grid-template-columns:1fr 1fr;gap:4px}#slots9 div{display:flex;justify-content:space-between;gap:8px;padding:5px;background:#202c43;font-size:12px}#slots9 em{color:#7fb5ff;font-style:normal}#slots9 i{color:#ffb790;font-style:normal}#roles9{margin-top:10px}#roles9 summary,#check9 summary{cursor:pointer;font-size:12px;color:#c7f684}#past9{white-space:pre-line}#ratios9{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+#ratios9 div{background:#1d2945;border-radius:5px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px;padding:8px;font-size:12px;color:#cbdaef}
+#ratios9 output{font:600 14px 'Bahnschrift',Arial;color:white}
+@media(max-width:560px){#ratios9{grid-template-columns:1fr}}
+#discipline11{position:absolute;top:16%;left:50%;transform:translateX(-50%);background:#0f162bea;border-left:12px solid #ffdb28;color:white;padding:12px 20px;max-width:84vw;border-radius:6px;pointer-events:none;z-index:6;box-shadow:0 5px 18px #0004}#discipline11.sent11{border-color:#ff2748}#offence11{font-size:12px;color:#ced6e8;margin-top:4px}#discipline11[hidden]{display:none}
+#lab7::backdrop{background:#080e20bb}#lab7 small{color:#dbff55;font:700 11px Arial;letter-spacing:1.2px}#lab7 form{float:right}
+#lab7 button{cursor:pointer;border:0;background:#303a54;border-radius:20px;height:32px;width:32px;color:white;font-size:24px}
+#lab7 h2{margin:6px 0 18px;font-size:25px}#lab7 h3{margin:18px 0 6px;font-size:15px}
+#lab7 section{border-top:1px solid #ffffff25;padding-top:12px;margin-top:12px}#lab7 p{font-size:12px;color:#b8c5e1;line-height:1.65;margin:6px 0 10px}
+#lab7 span{color:#dbff55;font-size:12px}#lab7 strong{font:700 23px/1.6 'Bahnschrift',Arial;display:block}#lab7 progress{width:100%;height:8px;accent-color:#dbff55}
+#lab7 nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#lab7 a,#swap7{background:#293755;color:#e4eeff;text-decoration:none;border-radius:6px;padding:10px;font-size:12px;text-align:center}
+#lab7 a:hover,#swap7:hover{background:#dbff55;color:#11172e}#curve7 div{display:grid;grid-template-columns:62px 1fr 62px;gap:8px;align-items:center;font-size:11px;color:#cbd6ea}
+#curve7 i{display:block;height:6px;border-radius:3px;background:#5faaff}#curve7 div:first-child i{background:#ff8a67}#curve7 div:last-child i{background:#dbff55}
+#saveChoice14,#swap7.save14{position:absolute;left:2.25%;transform:none;z-index:5;bottom:105px;max-width:190px;color:#f0f6ff;background:#0c1733ee;border:1px solid #ffffff55;border-radius:7px;padding:9px 11px;font:600 13px/18px system-ui;cursor:pointer}
+#swap7.save14{bottom:151px;color:#161d26;background:#dcff57}
+#swap7.save14:hover{background:#ecffa6}
+@media(max-width:850px){#swap7.save14{bottom:172px}#saveChoice14{bottom:130px;max-width:143px}}
+#swap7{position:absolute;z-index:5;left:50%;bottom:100px;transform:translateX(-50%);border:1px solid #dbff55;cursor:pointer}
+#field #wind7{color:#acd6ff}
+#field #sight10{font-size:12px;font-weight:700;color:#aefae7;white-space:pre-line;line-height:1.55}
+#field #sight10:empty{display:none}#field #sight10:not(:empty)+#reading{margin-top:5px;border-top:1px solid #ffffff29;padding-top:4px}
+#field.eyes10 #telemetry>:not(#sight10),#field.eyes10 #tactics>div,#field.eyes10 #coach,#field.eyes10 #flag{display:none}
+#field.eyes10 #telemetry{border-left:3px solid #87ead5;background:#0a1426dd;padding:7px 12px}
+#field.eyes10 .cams #eyes10.on{background:#aefae7;color:#101323}
+#field .cams button{white-space:nowrap}
+@media(max-width:720px){#field .slug{max-width:calc(100% - 248px)}#field .slug b{white-space:nowrap}#field #sight10{font-size:10px}#field.eyes10 #telemetry{padding:5px 8px}}
+@media(max-width:620px){#field .slug{max-width:calc(100% - 195px)}#field .cams button{padding:4px 5px}}
+@media(max-width:380px){#field .slug{max-width:calc(100% - 183px)}#field .slug b{display:none}#field .cams button{padding:4px}}
+@media(max-width:1080px){#field #inspect{gap:7px}#field #why{display:none}#field #face7{flex-basis:37px;height:37px}#field .gauge{width:64px}#field #role{max-width:145px}#field #ticker{max-width:37%}}
+@media(max-width:710px){#field #ticker{bottom:81px;max-width:92%}#field #inspect{padding:6px;gap:5px}#field #number{display:none}#field #traits7{font-size:10px}#field #coach{display:none}#swap7{bottom:128px}#lab7{padding:16px}#lab7 nav{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:450px){#field #run{display:none}#field #face7{flex-basis:32px;height:32px}#field .gauge{width:55px}#field #role{max-width:123px}#field #traits7{max-width:124px;white-space:normal}#field #ticker{bottom:85px}}
+#field #labOpen{pointer-events:auto}
+
+#fbPending{position:absolute;left:50%;top:50%;z-index:9;transform:translate(-50%,-50%);background:#0b0b0def;color:white;border:1px solid #ffffff35;padding:13px 20px;border-radius:5px;pointer-events:none;white-space:nowrap}
+#fbPending[hidden]{display:none}
+html,body,main,main>header,main>footer{background:#101010}
+#archive,#next,#play,#lab7 nav a:hover{background:#ff601e;color:#0e0d0c}
+#archive:hover,#next:hover,#play:hover{background:#ff8749}
+.word span,.slug b,#lab7>small{color:#ff804d}
+main>header{border-bottom:1px solid #ffffff2e}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid #ff793c;outline-offset:2px}
+body{font-family:Arial,"Microsoft YaHei",sans-serif}
+main .buttons button{flex:none}
+main .buttons{flex-wrap:wrap;justify-content:center;gap:5px}
+@media(max-width:840px),(max-height:510px){main .buttons{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:thin;padding:0 0 3px;touch-action:pan-x}}
+@media(max-width:650px){.word{display:none}header .headActions{width:100%;justify-content:space-between}.headActions button{font-size:11px!important}header #total{display:none}}</style></head>
+<body>
+<main>
+<header><div class="word"><img src="../../../logo.png" alt=""><div>BLITZ<span>MODEL</span><small>FOOTBALL LAB</small></div></div>
+<div class="board"><div id="lteam" class="team bl">蓝队</div><strong id="score">0 ‒ 0</strong><div id="rteam" class="team or">橙队</div></div>
+<div class="headActions"><button id="joint13" type="button" aria-haspopup="dialog" aria-controls="jointHub13">关节训练</button><button id="report"><i></i><span id="live">训练战报</span></button><button id="archive">比赛库 <span id="total"></span></button></div></header>
+<section id="field"><div role="status" id="fbPending" hidden>正在加载完整赛况…</div>
+ <div id="loading">正在布置球场…</div>
+ <div class="slug"><b id="mode">训练回放</b><span id="game"></span></div>
+ <div class="cams" role="group" aria-label="比赛镜头"><button class="on">转播</button><button>全场</button><button>跟拍</button><button id="eyes10" title="从球员眼睛的位置看比赛，点球员头像切换人选（数字 4）">球员视角</button></div>
+ <div id="telemetry"><div id="sight10"></div><div id="reading"></div><b id="contact"></b><div id="terrain"></div><div id="wind7"></div><div id="refnote"></div></div><div id="flag"></div>
+ <div id="flash"></div>
+ <div id="ticker"><span id="who"></span><b id="what"></b><span id="why"></span></div>
+ <div id="tactics"><button id="labOpen" title="查看训练进度和对比片段"><span id="training"></span>　›</button><div><i></i><span id="blue"></span></div><div><i></i><span id="orange"></span></div><div id="fps"></div></div>
+ <button id="inspect" title="选一位球员跟拍">
+  <div id="face7"></div><div id="number">9</div><div class="identity"><div id="role">前锋</div><b id="action"></b><div id="traits7"></div></div>
+  <div class="gauge"><label>体力 <span id="energy"></span></label><div><i></i></div></div>
+  <div class="gauge"><label>爆发力 <span id="burst"></span></label><div><i></i></div></div>
+  <div id="run"></div>
+ </button>
+ <div id="discipline11" hidden><strong id="sanction11"></strong><div id="offence11"></div></div><div id="coach"></div><button id="swap7" hidden></button><select id="saveChoice14" hidden aria-label="选择同帧重算的射门"></select>
+</section>
+<footer>
+ <div class="timeline"><span id="elapsed">00:00</span><div class="seek"><div id="ticks"></div><input aria-label="回放时间" type="range" id="seek" value="0" min="0" max="3000" step="1"></div><span id="endtime">02:00</span></div>
+ <div class="buttons">
+ <button id="play" aria-label="播放或暂停"></button><button id="back" title="回看 5 秒">↶ 5s</button><button id="rate">1×</button><button id="step" title="暂停并前进一帧">逐帧</button><button id="touchBtn">触球慢镜</button><button id="manageBtn">球队经营</button><button id="fullBtn">90 分钟</button><button id="raceBtn">对抗训练</button><button id="benchBtn">场边</button><button id="keeperBtn">门将</button><button id="lineBtn">门线</button><button id="highlight">下次射门</button><span class="fill"></span>
+ <button id="moments">精彩时刻</button><button id="climate">触球实验</button><button id="coachBtn">教练席</button><button id="tactics12">战术板</button><button id="trace" class="on">球迹</button><button id="grades">全场评分</button><button id="predict">预判跑位</button><button id="roster">球员名单</button><button id="unpin" hidden>取消锁定</button>
+ <button id="latest">新对决</button><button id="transfer">跨领域</button><button id="next">下一场&nbsp; ›</button>
+ </div>
+</footer>
+</main>
+<dialog id="lab7"><form method="dialog"><button aria-label="关闭训练进度">×</button></form><small>BLITZMODEL　 /　 FOOTBALL LAB</small>
+<h2>训练评测与回放</h2>
+<section><b>MuJoCo 关节控制</b>　<span>独立物理实验</span><p>观察右脚、支撑腿和身体重心。比较训练前后在同一球位的动作，球和人都能独立运动。</p><nav><a id="bodyLink12" href="body.html">打开关节射门实验室</a><a href="#full=20&t=1020.5&slow=1&focus=10">11 人赛 · 自主彩虹挑球</a><a href="#full=20&t=5296.7&slow=1&focus=16">两黄罚下及重排</a></nav></section>
+<section><b>两队对抗</b>　<span id="pace7"></span><strong id="done7"></strong><progress id="prog7" max="1000000" value="0"></progress><p id="detail7"></p><p id="eta7"></p></section>
+<section><b>彩虹过人和弧线球</b>　<span>四分之一速 · 简化专项</span><p>两次彩虹挑球只改防守人的初始纵向距离，上抢速度均为 3.2 米/秒。看球能否越过对手、谁先接到。弧线实验中黄线是原球轨迹，青线是同一脚出球去掉侧旋后的预测轨迹。</p><nav><a href="#skill=rainbow">彩虹 · 2.90 米</a><a href="#skill=lost">彩虹 · 1.53 米</a><a href="#skill=curl">弧线 · 双轨对照</a></nav></section>
+<section><b>教练临场调整</b><p>点战术板上的球衣跟拍。也能按分钟指定变阵，给门将、中卫、边锋和其他位置单独分配职责。</p><nav><a href="#full=16" id="board12">战术板与换人</a><a href="#clubs=1">布置阵型与职责</a></nav></section>
+<section><b>传偏以后谁去追</b>　<span>同一脚传球 · 可切换前后版本</span><p>盯住接球队员，点击画面下方的切换按钮。记住刚刚看见的球路，再决定追哪一步。</p><nav><a href="#full=16&trial=6">中锋回追 · 00′54″</a><a href="#full=16&trial=7">边锋迎球 · 00′43″</a><a href="#full=16&trial=8">追回偏传 · 11′05″</a></nav></section>
+<section id="visionpanel10" hidden><b>从球员眼睛看球</b><p>跟拍时，青色扇形显示头部朝向。视野内的球员也可能被挡住。按 4 切换到球员视角，按 3 回看转身动作。</p><nav><a id="see10" href="#full=11">中锋第一视角</a><a id="follow10" href="#full=11">看转头与出脚</a><a id="points10" href="#full=11">球员及教练积分</a></nav></section>
+<section><b>教练与球员积分</b><p id="staffnote9"></p><div id="staffnav9" hidden><nav><a href="#full=11" id="lateststaff9">最新用人积分</a><a id="watchstaff9" href="#full=11">看下半场</a><a href="#clubs=1">安排首发</a></nav></div><details id="roles9" hidden><summary>短局各位置与教练累计积分</summary><p id="scope9"></p><div id="slots9"></div></details></section>
+<section id="check9" hidden><b>球队有没有变强</b>　<span id="exam9"></span>
+<strong id="verdict9"></strong><p id="compare9"></p><div id="ratios9"></div>
+<p id="next9"></p><details><summary>最近五次对照与通过条件</summary><p id="past9"></p><p>两队分别对阵冻结对手，交换场地。场均积分至少多 0.18，按开局计算的差值下界大于零，净胜球改善，两队均不退步，且技术指标通过检查。再换四倍新开局复试。达标后保留该代并暂停，手动继续可接着练。</p></details></section>
+<h3>边路突破、接应与门将出球</h3>
+<nav><a href="#full=11&t=643.9&slow=1">下底传中 · 胸停</a><a href="#full=11&t=862.7&slow=1">倒三角 · 射门</a><a href="#full=10&t=683&slow=1&focus=8">踩单车后传球</a><a href="#full=10&t=1386&slow=1&focus=20">外脚背变向</a><a href="#full=11&t=62&slow=1&focus=11">门将固定大脚</a><a href="#full=11&t=94.5&slow=1&focus=11">过肩长抛</a><a href="#full=10&t=17.5&slow=1&focus=11">凌空开球</a><a href="#full=11&t=686&slow=1&focus=0">手抛地滚球</a><a href="#full=11&t=4707&slow=1&focus=0">放稳后短传</a></nav>
+<section><b>接球卸力专项</b>　<span>100 万次已完成</span><strong id="control8"></strong><p>独立测试 20,000 次。球员碰到球后，判断下一步能否将球留在可控范围。单独训练，不计入比赛。</p></section>
+<section><b>边线控球专项</b>　<span>100 万次已完成</span><p>每次尝试一脚触球。用相同的 15,000 个独立场景检验，观察下一步之前球是否完全出界。专项单独计数。</p><div id="curve7"></div></section>
+<h3>从同一个瞬间重跑</h3>
+<p>保留比赛存档的球速、人员位置和体力。点击下方片段，切换原始回放与新策略试跑。</p>
+<nav><a href="#full=6&trial=1">02′37″　溪谷 11 号</a><a href="#full=6&trial=2">69′11″　溪谷 10 号</a><a href="#full=6&trial=3">81′33″　里港 10 号</a><a href="#full=8&trial=4">白塔丢球回防</a><a href="#full=7&trial=5">里港丢球回防</a><a href="#wing=1">边路单车专项</a></nav>
+<h3>专项对照与比赛存档</h3>
+<nav><a href="#full=8&t=2519.7&slow=1&focus=9">连续趟球</a><a href="#full=7&t=365.8&slow=1&focus=15">滑铲 · 任意球</a><a href="#full=8&t=226&slow=1">远射与扑救</a><a href="#full=7&t=7198">点球大战</a><a href="#full=7&t=5.2&slow=1">向空当推进</a><a href="#full=8">90 分钟全场</a><a href="#game=15124&t=46.7&slow=1&focus=16">倒地 · 继续比赛</a><a href="#full=7">溪谷对里港</a><a href="#game=15121" id="latest7">最新存档</a></nav>
+</dialog>
+<script src="football-engine.js"></script></body></html>
+
+<!--
+three
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+cannon-es
+/*
+ * Copyright (c) 2015 cannon.js Authors
+ *
+ * Permission is hereby granted, free of charge, to any person
+ * obtaining a copy of this software and associated documentation
+ * files (the "Software"), to deal in the Software without
+ * restriction, including without limitation the rights to use, copy,
+ * modify, merge, publish, distribute, sublicense, and/or sell copies
+ * of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+ * LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+ * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+ * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+Adapted from the local Blitz Football simulation. All teams and player identifiers in this public demo are synthetic.
+Data credit: Bassek et al. (2025), DFL, Sportec Solutions. https://doi.org/10.6084/m9.figshare.28196177.v1 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . Adapted into aggregate statistics and derived models.
+Height histograms derived from FIFA Qatar 2022 official squad list. https://fdp.fifa.org/assetspublic/ce44/pdf/SquadLists-English.pdf
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+-->

@@ -23,10 +23,25 @@
 </style>
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/pages.css">
+<style>
+  .identity-nav{position:absolute;inset:18px var(--edge) auto;z-index:10;display:flex;align-items:center;gap:clamp(8px,3vw,32px)}
+  .identity-nav .brand-link,.identity-nav .lang-tog{position:static}
+  .identity-nav .sim-link{margin-left:auto;display:inline-flex;align-items:center;gap:7px;min-height:44px;white-space:nowrap;font:550 15px var(--face)}
+  .identity-nav .sim-link::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--signal)}
+  .identity-nav .sim-link:hover{color:var(--signal)}
+  @media(max-width:460px){
+    .identity-nav .brand-link{font-size:clamp(15px,4.4vw,20px)}
+    .identity-nav .sim-link{font-size:13px;gap:5px}
+    .identity-nav .lang-tog{padding-inline:9px}
+  }
+</style>
 </head>
 <body class="identity">
-<a href="index.html" class="brand-link">Blitzball Labs</a>
-<button class="lang-tog" id="langTog">EN</button>
+<nav class="identity-nav">
+  <a href="index.html" class="brand-link" referrerpolicy="no-referrer">Blitzball Labs</a>
+  <a href="index.html#games" class="sim-link" id="simLab" referrerpolicy="no-referrer">Simulation lab</a>
+  <button class="lang-tog" id="langTog">EN</button>
+</nav>
 
 <div class="auth-wrap">
   <div class="auth-card">
@@ -62,6 +77,7 @@
   function showError(msg){$('icon').textContent='❌';$('title').textContent='Verification Failed';$('error').textContent=msg;$('error').style.display='block';$('subtitle').style.display='none';}
   function render(){
     $('icon').textContent=t('icon');$('title').textContent=t('title');$('subtitle').textContent=t('sub');$('cta').textContent=t('cta');
+    $('simLab').textContent=lang==='zh'?'模拟实验室':'Simulation lab';
     $('langTog').textContent=lang==='zh'?'EN':'中';document.documentElement.lang=lang;
   }
   $('langTog').onclick=function(){lang=lang==='zh'?'en':'zh';localStorage.setItem('bb_lang',lang);render();};

@@ -1,0 +1,76 @@
+/* BlitzModel research feature. */
+.planet .plate img,.research .plate img{object-position:74% 50%}
+.planet .intro h1{font-size:clamp(65px,7.3vw,150px);letter-spacing:-.05em}
+.planet h1 span,.return a:hover{color:var(--signal)}
+.planet .intro p{max-width:25em}
+.planet .intro p:lang(zh){max-width:22em}
+.planet .football-link{display:inline-block;margin-top:26px;padding:4px 0;border-bottom:1px solid #fff8;font-weight:550}
+.planet .football-link:hover{color:var(--signal)}
+.slice{padding:clamp(64px,6.6vw,130px) var(--edge)}
+.paper{background:var(--paper);color:var(--ink)}
+.paper .overline{color:#524f4c}
+.split,.branches{display:grid}
+.split{grid-template-columns: .96fr 1.04fr;gap:6vw}
+h2{font-size:clamp(44px,4.6vw,92px);letter-spacing:-.036em;line-height:1.04;font-weight:600;margin:.42em 0 .45em;text-wrap:balance}
+h2:lang(zh){font-size:clamp(36px,3.75vw,80px);line-height:1.24}
+.slice p{font-size:clamp(17px,1.32vw,24px);line-height:1.6;text-wrap:pretty}
+.slice p:lang(zh){line-height:1.85}
+.slice p+p,.branches p{color:#565550;font-size:clamp(15px,1.16vw,21px);margin-top:1.1em}
+.branches{margin-top:clamp(44px,5vw,96px);grid-template-columns:repeat(3,1fr);gap:3vw}
+.branches article{border-top:1px solid #1414125c;padding-top:clamp(24px,2.4vw,45px)}
+.branches svg{display:block;width:clamp(75px,7vw,130px);margin:0 0 23px}
+h3{font-size:clamp(26px,2.25vw,48px);font-weight:600;line-height:1.15;letter-spacing:-.015em}
+.branches p{margin-top:.65em}
+.technical{margin-top:clamp(38px,4vw,80px);border-block:1px solid #15151544}
+.technical summary{list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:clamp(20px,1.5vw,28px);font-weight:560;padding-block:22px}
+.technical summary::-webkit-details-marker{display:none}
+.technical summary::after{content:"+";font:30px/1 var(--mono);color:#ad380e}
+.technical[open] summary::after{content:"−"}
+.notes-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(16px,4vw,68px)}
+.technical .notes-columns p{font-size:clamp(16px,1.16vw,21px);color:#494845;margin:0}
+.references{display:flex;gap:22px;flex-wrap:wrap;margin:26px 0}
+.references a{border-bottom:1px solid;padding-bottom:4px;font-weight:550}
+.references a:hover{color:#ac3708}
+#experiment{align-items:center;background:#131313}
+.lab p{color:#d6d5d2}
+.lab label,.bounds,.legend,figcaption,.return{display:flex;align-items:center;justify-content:space-between}
+.lab label{margin:36px 0 10px;font-size:16px;font-weight:550}
+.lab output,figcaption output{color:var(--signal);font:600 clamp(18px,1.6vw,28px) var(--mono)}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--signal);cursor:ew-resize}
+.bounds,figcaption small{font:12px var(--mono);color:#b5b5af}
+figure{min-width:0}
+#paths{display:block;width:100%;background:#1d1d1d;border:1px solid var(--line)}
+.legend,figcaption{font:500 clamp(12px,1vw,17px)/1.35 var(--face);gap:1em;justify-content:flex-start}
+.legend{margin-bottom:19px;gap:2em}
+.legend span::before{content:"";display:inline-block;width:1.5em;height:3px;background:currentColor;vertical-align:middle;margin-right:.65em}
+.legend span:first-child::before{background:var(--signal)}
+figcaption{margin-top:18px;flex-wrap:wrap}
+figcaption output{margin-left:auto}
+.research .intro h2{font-size:clamp(46px,4.65vw,90px)}
+.research .action .play{border-color:var(--ink)}
+.return{padding:30px var(--edge);font-weight:550}
+@media(min-width:761px) and (max-width:1120px){
+ .planet .intro,.research .intro{width:45vw}
+ .planet .intro h1{font-size:8vw}
+ .split{gap:4vw;grid-template-columns:1fr 1.2fr}
+ .stage::after{background:linear-gradient(90deg,#090807eb 5%,#0908079c 33%,transparent 67%)}
+ .planet .calls,.research .calls{gap:18px}
+}
+@media(max-width:760px){
+ .planet .plate img,.research .plate img{object-position:83% 50%}
+ .planet .intro h1{font-size:min(15.2vw,95px)}
+ .planet .football-link{margin-top:15px}
+ .planet .intro p,.planet .intro p:lang(zh){max-width:none}
+ .split,.branches{grid-template-columns:1fr;gap:28px}
+ .branches article{display:grid;grid-template-columns:1fr 3.2fr;column-gap:15px;align-items:center}
+ .branches svg{grid-row:span 2;margin:0;width:min(88%,90px)}
+ .branches h3{font-size:23px}
+ .branches p{margin-top:4px;font-size:15px}
+ .slice{padding-block:48px}
+ .slice p{font-size:16px}
+ .slice h2{margin-bottom:0}
+ .lab h2{margin-bottom:20px}
+ .lab label{margin-top:24px}
+ .legend{margin:14px 0}
+ .return{font-size:14px}
+}

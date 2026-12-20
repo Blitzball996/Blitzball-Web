@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlitzModel · 物理模拟</title>
+<link rel="stylesheet" href="../../css/site.css">
+<style>
+html,body{height:100%;overflow:hidden}
+body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#0f0f0f;color:#f6f5f0}
+header,footer{padding:12px clamp(12px,2.5vw,42px)}
+header,footer>div,.scores{display:flex;align-items:center;gap:12px}
+header{border-bottom:1px solid #fff3}
+select,button{height:38px;background:#222;border:1px solid #ffffff40;padding:0 14px;border-radius:4px;color:white;font:500 14px var(--face);cursor:pointer;white-space:nowrap}
+select{min-width:0;text-overflow:ellipsis}
+button:hover,button[aria-pressed=true]{background:#343434}
+#clip{flex:1}
+#game{max-width:42vw}
+#pitch{position:relative;min-height:0;background:#0b1410 url(../physics.jpg) center/cover}
+#canvas,#canvas>div{position:absolute;inset:0}
+.scores{position:absolute;top:18px;left:2.5vw;background:#080908e8;font:500 14px var(--mono);border:1px solid #fff4;padding:10px 14px;border-radius:4px}
+#score{border-left:5px solid #457bff;border-right:5px solid #ff6027;line-height:1;padding:0 10px;font-size:17px}
+#label{color:#ff864f}
+#loading{position:absolute;inset:0;display:grid;place-content:center;background:#0a0a0a7a;font-weight:550}
+#loading button{background:#161616d9}
+#track{margin:0 0 8px;width:100%;height:20px;accent-color:var(--signal)}
+#play{background:var(--signal);color:#101010;border-color:var(--signal);font-weight:620;min-width:66px}
+#time{font:500 14px var(--mono);margin-right:auto;white-space:nowrap}
+#wide{margin-left:auto}
+#start{border-color:#f86d35;color:#ff8e58}
+@media(max-width:690px){
+ header{flex-wrap:wrap;gap:6px;padding:8px}
+ #game{max-width:unset;flex:1}
+ #clip{order:3;flex-basis:100%;width:100%}
+ button,select{height:34px;font-size:13px;padding-inline:8px}
+ .scores{font-size:12px;gap:8px;padding:9px 12px}
+ #time{font-size:12px}
+ footer{padding:6px 9px 10px}
+ footer>div{gap:6px;flex-wrap:wrap}
+ #wide{margin:0}
+ #time{order:-1;flex:1 0 100%;padding-bottom:3px}
+ #play{min-width:54px}
+}
+@media(max-height:480px){
+ header,footer{padding:4px 10px;flex-wrap:nowrap}
+ button,select{height:30px;padding-inline:7px}
+ #clip{flex:1;order:0}
+ #track{height:14px;margin:0}
+ #time{order:0;flex:0 1 auto}
+ #wide{margin-left:auto}
+}
+</style></head>
+<body>
+<header>
+  <select id="game" aria-label="场次"></select>
+  <select id="clip" aria-label="片段"></select>
+  <button id="start" hidden>最新片段</button>
+</header>
+<div id="pitch">
+  <div id="canvas"></div>
+  <div class="scores"><span id="label"></span><b id="score">– : –</b><time id="clock">--:--</time></div>
+  <div id="loading"><button id="retry">加载中…</button></div>
+</div>
+<footer>
+  <input id="track" type="range" aria-label="回放位置" min="0" max="100" step=".04" value="0">
+  <div><button id="play">暂停</button><span id="time">--:--</span>
+    <button id="prev">上一段</button><button id="next">下一段</button>
+    <button id="wide" aria-pressed="false">全景</button>
+    <select id="rate" aria-label="速度"><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option value="1" selected>1 ×</option><option value="2">2 ×</option><option value="4">4 ×</option></select>
+  </div>
+</footer>
+<script type="module" src="physics-lab.js"></script>
+</body></html>

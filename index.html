@@ -3,20 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blitzball Labs — Native AI Tools for Creators &amp; Engineers</title>
-<meta name="description" content="Blitzball Labs builds high-performance, local-first AI software: Blitz — an AI-native DAW, and BlitzCode — a terminal-based AI coding assistant.">
+<title>Blitzball Labs — BlitzModel, Blitz DAW &amp; BlitzCode</title>
+<meta name="description" content="Watch BlitzModel play 11-a-side AI football in your browser. Explore our world model, Blitz DAW, BlitzCode and API gateway.">
+<meta property="og:image" content="assets/art/world.jpg">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/index.css">
+<link rel="stylesheet" href="assets/css/match.css">
+<link rel="stylesheet" href="assets/css/studio.css">
+<link rel="preload" href="assets/match/kickoff.jpg" as="image" fetchpriority="high">
 </head>
 <body>
 <header class="site-header"><a href="index.html">Blitzball Labs</a></header>
 
 <main>
-  <section class="stage cover" aria-label="Blitzball Labs">
-    <picture class="plate current">
+  <section class="stage cover showing-match" aria-label="Blitzball Labs">
+    <div id="match" data-mode="animation">
+      <div class="pitch">
+        <div class="render" aria-hidden="true"></div>
+        <div class="scorebug" role="group" aria-label="Score">
+          <span class="feed" data-bm="loading">Loading</span>
+          <span class="score"><i class="blue-kit"></i><b>0</b><span>–</span><b>0</b><i class="orange-kit"></i></span>
+          <time>00:00</time>
+        </div>
+        <span class="whistle" role="status" hidden data-bm="hand">Handball</span>
+        <div class="view-tools">
+          <button data-tool="play" data-bm-label="pause" aria-label="Pause">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z" fill="currentColor"/></svg>
+          </button>
+          <button data-tool="wide" data-bm-label="wide" aria-label="Tactical view" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="1.5"/><path d="M12 4v16M1 9h3v6H1m22-6h-3v6h3"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button data-tool="expand" data-bm-label="expand" aria-label="Expand" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="match-copy">
+        <div class="match-kicker"><span data-bm="low">Low-compute world model</span> <em>/</em> 11 × 11</div>
+        <h1 lang="en">BlitzModel<span>.</span></h1>
+        <p data-bm="animationCopy">What happens if you choose a different move? Watch 22 AI players pass, dribble and shoot in real time.</p>
+        <div class="modes" role="group" aria-label="BlitzModel">
+          <button data-mode="animation" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><path d="M7 3.8 21 12 7 20.2z" fill="currentColor" stroke="none"/><path d="M2 6v12"/></svg>
+            <span data-bm="animation">Animation</span>
+          </button>
+          <button data-mode="physics" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M12 1.7 21 7v10l-9 5.3L3 17V7zM3 7l9 5 9-5m-9 5v10"/></svg>
+            <span data-bm="physics">Physics</span>
+          </button>
+        </div>
+        <div class="game-links">
+          <a class="all-games" href="#games"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg><span data-games="0">All simulations</span><b>24</b></a>
+          <a class="model-info" href="blitzmodel.html"><span data-bm="more">Explore the world model</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <picture class="plate">
       <source media="(max-width:760px)" srcset="assets/art/blitz-detail.webp">
-      <img src="assets/art/blitz.webp" alt="" fetchpriority="high">
+      <img src="assets/art/blitz.webp" alt="" fetchpriority="low">
     </picture>
     <picture class="plate">
       <source media="(max-width:760px)" srcset="assets/art/blitzcode-detail.webp">
@@ -26,7 +73,7 @@
       <source media="(max-width:760px)" srcset="assets/art/gateway-detail.webp">
       <img src="assets/art/gateway.webp" alt="" fetchpriority="low">
     </picture>
-    <div class="intro">
+    <div class="intro" hidden>
       <div class="overline">Independent software studio</div>
       <h1 lang="en">Blitzball<br>Labs<span>.</span></h1>
       <p>We build native AI tools for music production and software development, right on your machine.</p>
@@ -41,16 +88,48 @@
       <div class="gallery">
         <button class="round" aria-label="Previous artwork" id="previous"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
         <button class="round" aria-label="Next artwork" id="next"><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
-        <div class="counter"><span>01</span><i></i>03</div>
-        <a class="scene-title" aria-live="polite" href="blitz.html">Blitz DAW</a>
+        <div class="counter"><span>01</span><i></i>04</div>
+        <a class="scene-title" aria-live="polite" href="blitzmodel.html">BlitzModel</a>
       </div>
-      <button class="listen" aria-pressed="false" aria-label="Blitz DAW audio preview">
+      <button class="listen" hidden aria-pressed="false" aria-label="Blitz DAW audio preview">
         <i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>
         <span class="off">Sound off</span><span class="on">Sound on</span>
       </button>
       <audio preload="none" src="assets/art/blitz-sample.mp3"></audio>
     </div>
   </section>
+  <section id="simulations" aria-labelledby="lab-label">
+    <div class="lab-heading">
+      <h2 id="lab-label" data-games="1">Simulation lab</h2>
+      <div><a href="#games"><span data-games="0">All simulations</span> <b>24</b> ↗</a>
+        <button id="lab-prev" class="round" data-games-label="6"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
+        <button id="lab-next" class="round" data-games-label="7"><svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="lab-row" id="lab-row"></div>
+  </section>
+  <dialog id="game-studio" aria-labelledby="studio-title">
+    <div class="studio-bar">
+      <button class="studio-grid" data-studio="grid"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg><span data-games="12">All simulations</span></button>
+      <div class="studio-id"><span id="studio-no"></span><b id="studio-title">BlitzModel</b></div>
+      <div class="studio-tools">
+        <button data-studio="prev" data-games-label="6"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button data-studio="next" data-games-label="7"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button data-studio="reload" data-games-label="9"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg></button>
+        <button data-studio="full" data-games-label="10"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6M4 14v6h6"/></svg></button>
+        <button data-studio="close" data-games-label="8"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      </div>
+    </div>
+    <div class="studio-picker">
+      <div class="studio-brand"><div class="match-kicker">BlitzModel &nbsp; / &nbsp; 24</div>
+        <h2 data-games="1">Simulation lab</h2>
+      </div>
+      <div class="studio-filters"></div>
+      <div class="studio-cards"></div>
+    </div>
+    <div id="studio-player" hidden></div>
+    <button id="studio-wait" role="status" hidden></button>
+  </dialog>
   <section id="products" class="collection">
     <div class="section-row">
       <h2>Products</h2>
@@ -74,6 +153,12 @@
         <div class="caption"><span>03</span><span class="category">API gateway</span></div>
         <h3>blitz.mom</h3>
         <p>Connect to text, image and video models through a single OpenAI-compatible endpoint.</p>
+      </a>
+      <a href="blitzmodel.html">
+        <div class="print"><img loading="lazy" src="assets/art/world.jpg" alt=""></div>
+        <div class="caption"><span>04</span><span data-bm="low">Low-compute world model</span></div>
+        <h3>BlitzModel</h3>
+        <div class="model-caption" data-bm="brief">Predict what happens after an action, from a sliding object to the next stroke of a pen.</div>
       </a>
     </div>
   </section>
@@ -158,7 +243,10 @@
 <script src="assets/js/site.js"></script>
 
 <script src="assets/js/index.js"></script>
+<script src="assets/js/model-copy.js"></script>
+<script type="module" src="assets/js/match.js"></script>
 <script src="assets/js/i18n.js"></script>
+<script src="assets/js/studio.js"></script>
 <!-- Blitzball Labs analytics (auto: localhost in dev, same-origin in production) -->
 <script>(function(){var dev=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||location.protocol==='file:';var b=dev?'http://localhost:8090':'';var s=document.createElement('script');s.defer=true;s.src=b+'/analytics.js';s.setAttribute('data-endpoint',b+'/api/collect');(document.head||document.documentElement).appendChild(s);})();</script>
 </body>
